@@ -22,7 +22,11 @@ export type StratagemIconId =
   | 'tac-repair-drone'
   | 'tac-shield-dome'
   | 'tac-bunker-pod'
-  | 'orbital-gravity-well';
+  | 'orbital-gravity-well'
+  | 'clan-planet-beacon'
+  | 'tac-holo-decoy'
+  | 'orbital-laser-web'
+  | 'tac-mine-drone';
 
 interface IconProps {
   id: StratagemIconId;
@@ -296,6 +300,49 @@ export const StratagemSvgIcon: React.FC<IconProps> = ({ id, color, size = 44 }) 
           <circle cx="32" cy="34" r="14" stroke={color} strokeWidth="2.5" strokeDasharray="5 4" />
           <circle cx="32" cy="34" r="22" stroke={color} strokeWidth="2" opacity="0.55" />
           <path d="M16 14L24 22M48 14L40 22M16 54L24 46M48 54L40 46" stroke={color} strokeWidth="2.5" strokeLinecap="round" />
+        </svg>
+      );
+
+    case 'clan-planet-beacon':
+      return (
+        <svg {...common}>
+          <circle cx="32" cy="34" r="16" stroke={color} strokeWidth="3" />
+          <ellipse cx="32" cy="34" rx="16" ry="6" stroke={color} strokeWidth="2" opacity="0.7" />
+          <path d="M32 6V22" stroke={color} strokeWidth="3.5" strokeLinecap="round" />
+          <polygon points="32,6 44,12 32,18" fill={color} />
+        </svg>
+      );
+
+    case 'tac-holo-decoy':
+      return (
+        <svg {...common}>
+          <circle cx="32" cy="18" r="6" stroke={color} strokeWidth="2.5" strokeDasharray="3 2" />
+          <path d="M22 44V30C22 26 26 24 32 24C38 24 42 26 42 30V44" stroke={color} strokeWidth="2.5" strokeDasharray="4 3" />
+          <ellipse cx="32" cy="48" rx="16" ry="5" stroke={color} strokeWidth="2.5" />
+          <line x1="12" y1="54" x2="52" y2="54" stroke={color} strokeWidth="3" strokeLinecap="round" />
+        </svg>
+      );
+
+    case 'orbital-laser-web':
+      return (
+        <svg {...common}>
+          <line x1="12" y1="10" x2="26" y2="52" stroke={color} strokeWidth="3" strokeLinecap="round" />
+          <line x1="32" y1="8" x2="32" y2="54" stroke={color} strokeWidth="3.5" strokeLinecap="round" />
+          <line x1="52" y1="10" x2="38" y2="52" stroke={color} strokeWidth="3" strokeLinecap="round" />
+          <line x1="16" y1="36" x2="48" y2="36" stroke={color} strokeWidth="2" strokeDasharray="4 3" />
+          <line x1="10" y1="54" x2="54" y2="54" stroke={color} strokeWidth="3" strokeLinecap="round" />
+        </svg>
+      );
+
+    case 'tac-mine-drone':
+      return (
+        <svg {...common}>
+          <circle cx="32" cy="24" r="8" stroke={color} strokeWidth="3" />
+          <line x1="14" y1="24" x2="24" y2="24" stroke={color} strokeWidth="2.5" />
+          <line x1="40" y1="24" x2="50" y2="24" stroke={color} strokeWidth="2.5" />
+          <circle cx="18" cy="46" r="4" fill={color} />
+          <circle cx="32" cy="48" r="4" fill={color} />
+          <circle cx="46" cy="46" r="4" fill={color} />
         </svg>
       );
   }

@@ -12,18 +12,23 @@ import {
   Rocket,
   ArrowLeft,
   Sparkles,
+  Flag,
+  Skull,
 } from 'lucide-react';
 import {
   IDEAS_POSTS,
   POST_META,
   DESTROYER_SUPPORTER_BUFFS,
   FLEET_MECHANICS,
+  CLAN_SYSTEM,
   HELPER_PROFILES,
   STRATAGEMS,
   EXOSUIT_UPGRADES,
   ARMOR_CUSTOMIZATIONS,
-  DIFFICULTY_11,
+  DIFFICULTY_LEVELS,
+  NEW_ENEMY_TYPES,
   type StratagemCategory,
+  type EnemyType,
 } from './data/helldiversConcept';
 import { StratagemSvgIcon } from './components/StratagemIcons';
 
@@ -219,14 +224,23 @@ function HomeIdeasPage({ onOpenPost }: { onOpenPost: (path: string) => void }) {
 function HelldiversPost({ onBack }: { onBack: () => void }) {
   const [supporterActive, setSupporterActive] = useState(true);
   const [selectedFilter, setSelectedFilter] = useState<'all' | StratagemCategory>('all');
+  const [subMenu, setSubMenu] = useState<'all' | 'exo' | 'orbital' | 'tactical' | 'exclusive'>('all');
   const [selectedStratagemId, setSelectedStratagemId] = useState<string>(STRATAGEMS[0].id);
   const [selectedHelperId, setSelectedHelperId] = useState<string>(HELPER_PROFILES[0].id);
   const [selectedExoId, setSelectedExoId] = useState<string>(EXOSUIT_UPGRADES[4].id);
+  const [selectedLevel, setSelectedLevel] = useState<11 | 12>(12);
+  const [selectedFaction, setSelectedFaction] = useState<'all' | EnemyType['faction']>('all');
 
   const filteredStratagems = useMemo(() => {
-    if (selectedFilter === 'all') return STRATAGEMS;
-    return STRATAGEMS.filter((item) => item.category === selectedFilter);
-  }, [selectedFilter]);
+    return STRATAGEMS.filter((item) => {
+      if (selectedFilter !== 'all' && item.category !== selectedFilter) return false;
+      if (subMenu === 'exo') return item.id.startsWith('exo-');
+      if (subMenu === 'orbital') return item.id.startsWith('orbital-') || item.id.startsWith('eagle-');
+      if (subMenu === 'tactical') return item.id.startsWith('tac-') || item.id.startsWith('turret-');
+      if (subMenu === 'exclusive') return Boolean(item.exclusiveTo);
+      return true;
+    });
+  }, [selectedFilter, subMenu]);
 
   const activeStratagem =
     STRATAGEMS.find((s) => s.id === selectedStratagemId) ?? filteredStratagems[0] ?? STRATAGEMS[0];
@@ -236,6 +250,14 @@ function HelldiversPost({ onBack }: { onBack: () => void }) {
 
   const activeExo =
     EXOSUIT_UPGRADES.find((e) => e.id === selectedExoId) ?? EXOSUIT_UPGRADES[0];
+
+  const activeDiff =
+    DIFFICULTY_LEVELS.find((d) => d.level === selectedLevel) ?? DIFFICULTY_LEVELS[1];
+
+  const filteredEnemies = useMemo(() => {
+    if (selectedFaction === 'all') return NEW_ENEMY_TYPES;
+    return NEW_ENEMY_TYPES.filter((e) => e.faction === selectedFaction);
+  }, [selectedFaction]);
 
   const counts = useMemo(
     () => ({
@@ -282,6 +304,9 @@ function HelldiversPost({ onBack }: { onBack: () => void }) {
             <a href="#flotlar" className="nav-link">
               Flotlar &amp; SEAF
             </a>
+            <a href="#klanlar" className="nav-link">
+              Klanlar
+            </a>
             <a href="#helpers" className="nav-link">
               Super Helperlar
             </a>
@@ -295,7 +320,10 @@ function HelldiversPost({ onBack }: { onBack: () => void }) {
               Armor
             </a>
             <a href="#level-11" className="nav-link">
-              11-Daraja
+              11–12 Daraja
+            </a>
+            <a href="#dushmanlar" className="nav-link">
+              Dushmanlar
             </a>
           </nav>
         </div>
@@ -474,6 +502,48 @@ function HelldiversPost({ onBack }: { onBack: () => void }) {
           </div>
         </section>
 
+        {/* 2.5 Klanlar Tizimi */}
+        <section id="klanlar" className="section">
+          <div className="container">
+            <div className="section-header">
+              <div>
+                <span className="section-kicker" style={{ color: 'var(--accent-superearth)' }}>
+                  02.5 · KLANLAR TIZIMI (SAYYORAVIY KOORDINATSIYA)
+                </span>
+                <h2 className="section-title">{CLAN_SYSTEM.title}</h2>
+                <p className="section-desc">{CLAN_SYSTEM.subtitle}</p>
+              </div>
+            </div>
+
+            <div className="grid-2">
+              {CLAN_SYSTEM.pillars.map((pillar) => (
+                <article
+                  key={pillar.title}
+                  className="panel"
+                  style={{ borderLeft: '3px solid var(--accent-superearth)' }}
+                >
+                  <div
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: 7,
+                      fontFamily: 'var(--font-mono)',
+                      fontSize: 11,
+                      color: 'var(--accent-superearth)',
+                      marginBottom: 8,
+                    }}
+                  >
+                    <Flag size={14} />
+                    <span>{pillar.badge}</span>
+                  </div>
+                  <h3 style={{ fontSize: 19, marginBottom: 8 }}>{pillar.title}</h3>
+                  <p style={{ fontSize: 14, color: 'var(--text-secondary)' }}>{pillar.desc}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* 3. Super Helperlar & Sabzirang Stratagemlar */}
         <section id="helpers" className="section">
           <div className="container">
@@ -587,56 +657,113 @@ function HelldiversPost({ onBack }: { onBack: () => void }) {
               </div>
             </div>
 
-            <div className="filter-bar" role="tablist" aria-label="Stratagem turlari">
-              <button
-                type="button"
-                className={`filter-btn ${selectedFilter === 'all' ? 'active' : ''}`}
-                onClick={() => setSelectedFilter('all')}
+            <div
+              className="panel"
+              style={{ padding: 14, marginBottom: 22, display: 'flex', flexDirection: 'column', gap: 12 }}
+            >
+              <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--accent-superearth)' }}>
+                STRATAGEM MENYUSI · ASOSIY KATEGORIYALAR
+              </div>
+              <div className="filter-bar" style={{ marginBottom: 0 }} role="tablist" aria-label="Stratagem turlari">
+                <button
+                  type="button"
+                  className={`filter-btn ${selectedFilter === 'all' ? 'active' : ''}`}
+                  onClick={() => setSelectedFilter('all')}
+                >
+                  Barchasi ({STRATAGEMS.length})
+                </button>
+                <button
+                  type="button"
+                  className={`filter-btn ${selectedFilter === 'orange' ? 'active' : ''}`}
+                  onClick={() => setSelectedFilter('orange')}
+                  style={{ borderLeft: '3px solid var(--accent-orange)' }}
+                >
+                  Sabzirang · Helper &amp; Klan ({counts.orange})
+                </button>
+                <button
+                  type="button"
+                  className={`filter-btn ${selectedFilter === 'support' ? 'active' : ''}`}
+                  onClick={() => setSelectedFilter('support')}
+                  style={{ borderLeft: '3px solid #0EA5E9' }}
+                >
+                  Support Weaponlar ({counts.support})
+                </button>
+                <button
+                  type="button"
+                  className={`filter-btn ${selectedFilter === 'red' ? 'active' : ''}`}
+                  onClick={() => setSelectedFilter('red')}
+                  style={{ borderLeft: '3px solid var(--accent-red)' }}
+                >
+                  Orbital &amp; Eagle ({counts.red})
+                </button>
+                <button
+                  type="button"
+                  className={`filter-btn ${selectedFilter === 'cyan' ? 'active' : ''}`}
+                  onClick={() => setSelectedFilter('cyan')}
+                  style={{ borderLeft: '3px solid var(--accent-cyan)' }}
+                >
+                  Supporter &amp; Exosuit ({counts.cyan})
+                </button>
+                <button
+                  type="button"
+                  className={`filter-btn ${selectedFilter === 'green' ? 'active' : ''}`}
+                  onClick={() => setSelectedFilter('green')}
+                  style={{ borderLeft: '3px solid var(--accent-green)' }}
+                >
+                  Foydali &amp; Turel ({counts.green})
+                </button>
+              </div>
+
+              <div
+                style={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  alignItems: 'center',
+                  gap: 8,
+                  paddingTop: 10,
+                  borderTop: '1px solid var(--border-subtle)',
+                }}
               >
-                Barchasi ({STRATAGEMS.length})
-              </button>
-              <button
-                type="button"
-                className={`filter-btn ${selectedFilter === 'orange' ? 'active' : ''}`}
-                onClick={() => setSelectedFilter('orange')}
-                style={{ borderLeft: '3px solid var(--accent-orange)' }}
-              >
-                Sabzirang · Super Helper ({counts.orange})
-              </button>
-              <button
-                type="button"
-                className={`filter-btn ${selectedFilter === 'support' ? 'active' : ''}`}
-                onClick={() => setSelectedFilter('support')}
-                style={{ borderLeft: '3px solid #0EA5E9' }}
-              >
-                Support Weaponlar ({counts.support})
-              </button>
-              <button
-                type="button"
-                className={`filter-btn ${selectedFilter === 'red' ? 'active' : ''}`}
-                onClick={() => setSelectedFilter('red')}
-                style={{ borderLeft: '3px solid var(--accent-red)' }}
-              >
-                Orbital &amp; Eagle ({counts.red})
-              </button>
-              <button
-                type="button"
-                className={`filter-btn ${selectedFilter === 'cyan' ? 'active' : ''}`}
-                onClick={() => setSelectedFilter('cyan')}
-                style={{ borderLeft: '3px solid var(--accent-cyan)' }}
-              >
-                Supporter &amp; Exosuit ({counts.cyan})
-              </button>
-              <button
-                type="button"
-                className={`filter-btn ${selectedFilter === 'green' ? 'active' : ''}`}
-                onClick={() => setSelectedFilter('green')}
-                style={{ borderLeft: '3px solid var(--accent-green)' }}
-              >
-                Foydali &amp; Turel ({counts.green})
-              </button>
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--text-muted)' }}>
+                  BO‘LIM BO‘YICHA AJRATISH:
+                </span>
+                {[
+                  { id: 'all', label: 'Hammasi' },
+                  { id: 'orbital', label: 'Faqat Orbital / Eagle' },
+                  { id: 'exo', label: 'Faqat Exosuitlar' },
+                  { id: 'tactical', label: 'Stealth / Tuzoq / Dron / Turel' },
+                  { id: 'exclusive', label: 'Maxsus / Eksklyuziv' },
+                ].map((tab) => (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    className={`filter-btn ${subMenu === tab.id ? 'active' : ''}`}
+                    style={{ padding: '5px 10px', fontSize: 12 }}
+                    onClick={() => setSubMenu(tab.id as typeof subMenu)}
+                  >
+                    {tab.label}
+                  </button>
+                ))}
+              </div>
             </div>
 
+            {filteredStratagems.length === 0 ? (
+              <div className="panel" style={{ textAlign: 'center', padding: 36 }}>
+                <p style={{ color: 'var(--text-secondary)', marginBottom: 12 }}>
+                  Tanlangan kategoriya va bo‘lim kombinatsiyasida stratagem topilmadi.
+                </p>
+                <button
+                  type="button"
+                  className="filter-btn active"
+                  onClick={() => {
+                    setSelectedFilter('all');
+                    setSubMenu('all');
+                  }}
+                >
+                  Filtrni tozalash
+                </button>
+              </div>
+            ) : (
             <div className="stratagem-layout">
               <div className="stratagem-grid">
                 {filteredStratagems.map((item) => {
@@ -734,6 +861,7 @@ function HelldiversPost({ onBack }: { onBack: () => void }) {
                 </ul>
               </aside>
             </div>
+            )}
           </div>
         </section>
 
@@ -928,17 +1056,48 @@ function HelldiversPost({ onBack }: { onBack: () => void }) {
           </div>
         </section>
 
-        {/* 8. Level 11 Difficulty */}
-        <section id="level-11" className="section" style={{ borderBottom: 'none' }}>
+        {/* 8. Level 11 & 12 Difficulty */}
+        <section id="level-11" className="section">
           <div className="container">
-            <div className="lvl11-banner">
+            <div className="section-header">
+              <div>
+                <span className="section-kicker" style={{ color: activeDiff.badgeColor }}>
+                  08 · YANGI QIYINLIK DARAJALARI (11 VA 12-LEVEL)
+                </span>
+                <h2 className="section-title">Galactic Purge (11) &amp; Omega Extinction (12)</h2>
+              </div>
+              <div className="mode-toggle" role="tablist" aria-label="Qiyinlik darajasi">
+                <button
+                  type="button"
+                  className={`mode-btn ${selectedLevel === 11 ? 'active' : ''}`}
+                  onClick={() => setSelectedLevel(11)}
+                >
+                  Level 11 · Galactic Purge
+                </button>
+                <button
+                  type="button"
+                  className={`mode-btn ${selectedLevel === 12 ? 'active' : ''}`}
+                  onClick={() => setSelectedLevel(12)}
+                >
+                  Level 12 · Omega Extinction
+                </button>
+              </div>
+            </div>
+
+            <div
+              className="lvl11-banner"
+              style={{
+                borderColor: `${activeDiff.badgeColor}77`,
+                background: `linear-gradient(135deg, ${activeDiff.badgeColor}20, rgba(19, 24, 32, 0.95))`,
+              }}
+            >
               <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 12, marginBottom: 12 }}>
                 <span
                   style={{
                     display: 'inline-flex',
                     alignItems: 'center',
                     gap: 6,
-                    background: 'var(--accent-red)',
+                    background: activeDiff.badgeColor,
                     color: '#fff',
                     fontFamily: 'var(--font-display)',
                     fontWeight: 700,
@@ -948,36 +1107,119 @@ function HelldiversPost({ onBack }: { onBack: () => void }) {
                   }}
                 >
                   <AlertTriangle size={15} />
-                  LEVEL {DIFFICULTY_11.level} · {DIFFICULTY_11.name}
+                  LEVEL {activeDiff.level} · {activeDiff.name}
                 </span>
                 <span style={{ fontFamily: 'var(--font-mono)', fontSize: 13, color: 'var(--text-secondary)' }}>
-                  {DIFFICULTY_11.uzbekSubtitle}
+                  {activeDiff.uzbekSubtitle}
                 </span>
               </div>
 
-              <h2 style={{ fontSize: 'clamp(24px, 3.2vw, 34px)', marginBottom: 10 }}>
-                Yangi Qiyinlik Darajasi: 11-Level ({DIFFICULTY_11.name})
-              </h2>
+              <h3 style={{ fontSize: 'clamp(22px, 3vw, 30px)', marginBottom: 10 }}>
+                {activeDiff.level}-Daraja: {activeDiff.name}
+              </h3>
               <p style={{ color: 'var(--text-secondary)', maxWidth: '78ch', marginBottom: 24 }}>
-                {DIFFICULTY_11.description}
+                {activeDiff.description}
               </p>
 
               <div className="grid-2">
-                {DIFFICULTY_11.changes.map((chg) => (
+                {activeDiff.changes.map((chg) => (
                   <div
                     key={chg.title}
                     style={{
                       background: 'rgba(11, 14, 17, 0.72)',
-                      border: '1px solid rgba(239, 68, 68, 0.3)',
+                      border: `1px solid ${activeDiff.badgeColor}4d`,
                       borderRadius: 5,
                       padding: 16,
                     }}
                   >
-                    <h3 style={{ fontSize: 17, color: '#FCA5A5', marginBottom: 6 }}>{chg.title}</h3>
+                    <h4 style={{ fontSize: 17, color: '#F8FAFC', marginBottom: 6 }}>{chg.title}</h4>
                     <p style={{ fontSize: 14, color: 'var(--text-secondary)' }}>{chg.detail}</p>
                   </div>
                 ))}
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 9. Yangi Dushmanlar Turlari */}
+        <section id="dushmanlar" className="section" style={{ borderBottom: 'none' }}>
+          <div className="container">
+            <div className="section-header">
+              <div>
+                <span className="section-kicker" style={{ color: 'var(--accent-red)' }}>
+                  09 · YANGI DUSHMANLAR TURLARI (11–12 DARAJA TAHDIDLARI)
+                </span>
+                <h2 className="section-title">Yangi Boss va Elita Dushmanlar ({NEW_ENEMY_TYPES.length} ta)</h2>
+                <p className="section-desc">
+                  Har bir fraksiya (Terminids, Automatons, Illuminate) uchun 11 va 12-darajada chiqadigan yangi
+                  dushmanlar va ularga qarshi samarali stratagemlar.
+                </p>
+              </div>
+              <div className="mode-toggle" style={{ flexWrap: 'wrap' }} role="tablist" aria-label="Fraksiya tanlash">
+                {[
+                  { id: 'all', label: 'Barchasi (9)' },
+                  { id: 'Terminids', label: 'Terminids (3)' },
+                  { id: 'Automatons', label: 'Automatons (3)' },
+                  { id: 'Illuminate', label: 'Illuminate (3)' },
+                ].map((f) => (
+                  <button
+                    key={f.id}
+                    type="button"
+                    className={`mode-btn ${selectedFaction === f.id ? 'active' : ''}`}
+                    onClick={() => setSelectedFaction(f.id as typeof selectedFaction)}
+                  >
+                    {f.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid-3">
+              {filteredEnemies.map((enemy) => {
+                const fColor =
+                  enemy.faction === 'Terminids'
+                    ? '#FACC15'
+                    : enemy.faction === 'Automatons'
+                      ? '#EF4444'
+                      : '#A855F7';
+                return (
+                  <article key={enemy.name} className="panel" style={{ borderTop: `3px solid ${fColor}` }}>
+                    <div
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'space-between',
+                        gap: 8,
+                        marginBottom: 8,
+                      }}
+                    >
+                      <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: fColor, fontWeight: 700 }}>
+                        <Skull size={13} style={{ verticalAlign: 'middle', marginRight: 5 }} />
+                        {enemy.faction.toUpperCase()}
+                      </span>
+                      <span className="tag-chip" style={{ fontSize: 11 }}>
+                        {enemy.tier}
+                      </span>
+                    </div>
+                    <h3 style={{ fontSize: 18, marginBottom: 6 }}>{enemy.name}</h3>
+                    <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--text-muted)', marginBottom: 10 }}>
+                      Zirh: {enemy.armor}
+                    </div>
+                    <p style={{ fontSize: 13, color: 'var(--text-secondary)', marginBottom: 12 }}>{enemy.ability}</p>
+                    <div
+                      style={{
+                        padding: 10,
+                        background: 'var(--bg-elevated)',
+                        borderRadius: 4,
+                        fontSize: 12,
+                        color: 'var(--accent-cyan)',
+                      }}
+                    >
+                      <strong>Qarshi chora:</strong> {enemy.counter}
+                    </div>
+                  </article>
+                );
+              })}
             </div>
           </div>
         </section>

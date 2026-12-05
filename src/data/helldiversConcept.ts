@@ -74,8 +74,8 @@ export const IDEAS_POSTS: IdeaPostSummary[] = [
     category: 'O‘yin Dizayni · Helldivers 2',
     date: '2026-12-05',
     readTime: '9 daqiqa',
-    highlights: ['22 ta Stratagem & SVG ikon', '5 ta Exosuit (1 tasi 2-kishilik)', 'Level 11: Galactic Purge'],
-    tags: ['Helldivers 2', 'Super Destroyer', 'Flotlar', 'Support Weapons', 'Level 11'],
+    highlights: ['26 ta Stratagem & SVG ikon', 'Klanlar Tizimi', 'Level 11 & 12 + Yangi Dushmanlar'],
+    tags: ['Helldivers 2', 'Klanlar', 'Flotlar', 'Support Weapons', 'Level 12'],
   },
 ];
 
@@ -529,6 +529,67 @@ export const STRATAGEMS: StratagemItem[] = [
       'Ochiq tekislikda panoh yo‘q paytda darhol mustahkam mudofaa nuqtasi yaratadi.',
     ],
   },
+  {
+    id: 'clan-planet-beacon',
+    name: 'CL-01 Klan Bayrog‘i & Rally Beacon',
+    category: 'orange',
+    categoryLabel: 'Klan · Sayyora Bonusi',
+    icon: 'clan-planet-beacon',
+    code: ['U', 'U', 'D', 'R', 'L'],
+    cooldown: '240s',
+    uses: '2 marta',
+    exclusiveTo: 'Klan Target Sayyorasida +Bonus',
+    summary:
+      'Klan bayrog‘ini yerga qadaydi: 50m radiusda barcha Helldiverlar va Super Helperlar +20% tezlik, +15% o‘q otish tezligi va qo‘shimcha Liberation XP oladi.',
+    mechanics: [
+      'Klan belgilagan sayyorada ishlatilsa, missiya yakunida sayyorani ozod qilish foizi qo‘shimcha oshadi.',
+    ],
+  },
+  {
+    id: 'tac-holo-decoy',
+    name: 'HD-08 Gologramma Chalg‘ituvchi',
+    category: 'green',
+    categoryLabel: 'Foydali · Stealth & Tuzoq',
+    icon: 'tac-holo-decoy',
+    code: ['L', 'R', 'U', 'D'],
+    cooldown: '65s',
+    uses: 'Cheksiz',
+    summary:
+      'Yerga 4 nafar soxta Helldiver gologrammasi va soxta o‘q tovushini chiqaruvchi mayoq tushiradi — barcha dushman patrullari va Chargerlar o‘sha tomonga yuguradi.',
+    mechanics: [
+      'Qamaldan chiqish, terminalni tinch bajarish yoki dushmanni 500kg bomba ostiga yig‘ish uchun zo‘r tuzoq.',
+    ],
+  },
+  {
+    id: 'orbital-laser-web',
+    name: 'Orbital Lazer To‘ri (3-Nurli Kesish)',
+    category: 'red',
+    categoryLabel: 'Orbital · Flot Zarbasi',
+    icon: 'orbital-laser-web',
+    code: ['R', 'D', 'U', 'R', 'D'],
+    cooldown: '220s (Supporter bilan 90s)',
+    uses: '3 marta',
+    summary:
+      'Uchta Super Destroyerdan bir vaqtda uchta lazer nuri tushib, 12 soniya davomida belgilangan hududni uchburchak shaklida kesib tozalaydi.',
+    mechanics: [
+      '12-darajadagi gigant dushman to‘lqinlarini va qal’a devorlarini bir zumda eritib yuboradi.',
+    ],
+  },
+  {
+    id: 'tac-mine-drone',
+    name: 'MD-14 Avtonom Mina-Dron To‘dasi',
+    category: 'green',
+    categoryLabel: 'Foydali · Aqlli Mina',
+    icon: 'tac-mine-drone',
+    code: ['D', 'L', 'R', 'U', 'D'],
+    cooldown: '105s',
+    uses: 'Cheksiz',
+    summary:
+      'Oddiy minalardan farqli o‘laroq, bu minalar kichik dronlarda uchib turadi va faqat og‘ir dushman (Charger, Hulk, Bile Titan) yaqinlashganda unga yopishib portlaydi.',
+    mechanics: [
+      'Helldiverlar va Super Helperlarga tegmaydi — do‘stona olov (friendly fire) xavfi 0%.',
+    ],
+  },
 ];
 
 export const EXOSUIT_UPGRADES: ExosuitUpgrade[] = [
@@ -717,32 +778,188 @@ export const ARMOR_CUSTOMIZATIONS: ArmorCustomSlot[] = [
   },
 ];
 
-export const DIFFICULTY_11 = {
-  level: 11,
-  name: 'GALACTIC PURGE',
-  uzbekSubtitle: '11-Daraja: Super Flot va Qahramonlar Sinovi',
-  description:
-    '10-daraja (Super Helldive) endi chegara emas. 11-darajada dushmanlar nafaqat son jihatdan ko‘payadi, balki ularning o‘zi ham "Super Jammer"lar, orbital mudofaa tizimlari va gigant Bosslar bilan chiqadi. Bu darajada Destroyer Supporter, 2-kishilik Goliath Exosuit va Flotilla sinxronizatsiyasi g‘alabaning kalitiga aylanadi.',
-  changes: [
+export const CLAN_SYSTEM = {
+  title: 'Klanlar Tizimi — Helldiverlarni Bitta Sayyoraga Yig‘ish',
+  subtitle:
+    'Klanlar shunchaki chat guruhi emas: ular minglab Helldiverlarni galaktik xaritadagi bitta muhim sayyoraga (1 nuqtaga) jamlab, haqiqiy harbiy kuchni yo‘naltirish tizimidir.',
+  pillars: [
     {
-      title: 'Dual-Jammer & Ion Interference',
-      detail:
-        'Bir-birini qoplaydigan ikkita Stratagem Jammer va tez-tez bo‘ladigan Ion Storm. Supporter tashlaydigan Anti-Jammer Antenna bu yerda hayotiy zarurat.',
+      badge: '1-NUQTA · SAYYORA FOKUSI',
+      title: 'Klan Target Sayyorasi (+15% Liberation)',
+      desc: 'Klan qo‘mondoni xaritada bitta sayyorani "Klan Kampaniyasi" deb belgilaydi. Barcha klan a’zolari kirganida o‘sha sayyoraga tezkor sakrash tugmasi chiqadi va jamoaviy ozod qilish tezligi +15% oshadi.',
     },
     {
-      title: 'Apex Boss Uchrashuvlari',
-      detail:
-        'Missiya davomida Hive Lord (Terminid), Siege Automaton Walker yoki Illuminate Leviathan kabi mini-bosslar paydo bo‘ladi — ularni yengish uchun Flot Broadside va EXO-75 Goliath kerak.',
+      badge: 'KLAN BAZASI · MOTHERSHIP',
+      title: 'Klan Flagship (Umumiy Kema)',
+      desc: 'Klan a’zolari ortiqcha Requisition va Sample’larni Klan Flagship’iga topshiradi. Buning evaziga butun klan uchun qo‘shimcha Orbital Strike, arzonroq Exosuit yoki bepul Booster kunlik aktiv bo‘ladi.',
     },
     {
-      title: 'Aqlli Dushman Taktikasi',
-      detail:
-        'Dushmanlar birinchi navbatda sizning Turellaringiz va Super Helperlaringizni nishonga oladi — shuning uchun Turret Ammo Backpack va Helper himoyasi muhim.',
+      badge: 'CHIRAY VA IDENTIFIKATSIYA',
+      title: 'Klan Emblemasi, Plashi va Kodlar',
+      desc: 'Har bir klan o‘z ramzi, maxsus plash (Cape) rangi va Super Destroyer nomiga ega bo‘ladi. Jangda Klan Bayrog‘i (CL-01) stratagemini chaqirish mumkin.',
     },
     {
-      title: '11-Daraja Mukofotlari',
-      detail:
-        'Yangi "Fleet Commendation" medallari, Super Uranium namunalarining 2x bonusi va Exosuit/Armor customizatsiyasi uchun noyob chizmalar (Blueprints).',
+      badge: 'KLAN MAJOR ORDERLARI',
+      title: 'Haftalik Klan Musobaqalari',
+      desc: 'Masalan: "48 soat ichida 50 000 ta Bile Titan yo‘q qilish" yoki "12-darajada 100 ta operatsiyani yutish". G‘olib klanlar sayyorada o‘z nomini yodgorlik sifatida qoldiradi.',
     },
   ],
 };
+
+export interface DifficultyLevel {
+  level: number;
+  name: string;
+  uzbekSubtitle: string;
+  badgeColor: string;
+  description: string;
+  changes: { title: string; detail: string }[];
+}
+
+export const DIFFICULTY_LEVELS: DifficultyLevel[] = [
+  {
+    level: 11,
+    name: 'GALACTIC PURGE',
+    uzbekSubtitle: '11-Daraja: Super Flot va Qahramonlar Sinovi',
+    badgeColor: '#EF4444',
+    description:
+      '10-daraja (Super Helldive) endi chegara emas. 11-darajada dushmanlar nafaqat son jihatdan ko‘payadi, balki ularning o‘zi ham "Super Jammer"lar, orbital mudofaa tizimlari va gigant Bosslar bilan chiqadi. Destroyer Supporter va 2-kishilik Goliath Exosuit g‘alabaning kalitiga aylanadi.',
+    changes: [
+      {
+        title: 'Dual-Jammer & Ion Interference',
+        detail:
+          'Bir-birini qoplaydigan ikkita Stratagem Jammer va tez-tez bo‘ladigan Ion Storm. Supporter tashlaydigan Anti-Jammer Antenna bu yerda hayotiy zarurat.',
+      },
+      {
+        title: 'Apex Boss Uchrashuvlari',
+        detail:
+          'Missiya davomida Hive Lord, Siege Automaton Walker yoki Illuminate Leviathan kabi mini-bosslar paydo bo‘ladi — ularni yengish uchun Flot Broadside va EXO-75 Goliath kerak.',
+      },
+      {
+        title: 'Aqlli Dushman Taktikasi',
+        detail:
+          'Dushmanlar birinchi navbatda sizning Turellaringiz va Super Helperlaringizni nishonga oladi — shuning uchun Turret Ammo Backpack va Helper himoyasi muhim.',
+      },
+      {
+        title: '11-Daraja Mukofotlari',
+        detail:
+          'Yangi "Fleet Commendation" medallari, Super Uranium namunalarining 2x bonusi va Exosuit/Armor customizatsiyasi uchun noyob chizmalar.',
+      },
+    ],
+  },
+  {
+    level: 12,
+    name: 'OMEGA EXTINCTION',
+    uzbekSubtitle: '12-Daraja: To‘liq Qiyomat (Klan + Flot + Supporter Majburiy)',
+    badgeColor: '#A855F7',
+    description:
+      'O‘yindagi eng ekstremal qiyinlik darajasi. Bu yerda oddiy jamoa bilan omon qolish deyarli imkonsiz: dushmanlar bir vaqtda ikki tomondan o‘rab oladi, xaritada 3 ta Jammer/Warp minorasi ishlaydi va yangi Elita/Boss dushman turlari to‘xtovsiz tushadi. Faqat Destroyer Supporter, 2-kishilik Goliath va Klan bonuslari bilan yutish mumkin.',
+    changes: [
+      {
+        title: 'Triple-Jammer & Orbital Mudofaa To‘plari',
+        detail:
+          'Dushman qal’alarida Super Destroyerlarga qarata o‘t ochadigan Anti-Orbital to‘plar bo‘ladi — ularni yo‘q qilmaguncha orbital zarba aniqligi pasayadi.',
+      },
+      {
+        title: 'Yangi Elita Dushman To‘dalari',
+        detail:
+          'Oddiy patrol o‘rniga zirhli Bile Matriarch, Obsidian Berserkerlar va Phase Assassinlar guruh bo‘lib hujum qiladi.',
+      },
+      {
+        title: 'Vaqt Bosimi va Evakuatsiya Qamali',
+        detail:
+          'Evakuatsiya vaqtida 360° qamal bo‘ladi — Mobil Bunker, Shield Dome, Turel Reload va Super Helperlar barcha 4 tomondan ushlab turishi shart.',
+      },
+      {
+        title: '12-Daraja Afsonaviy Mukofotlari',
+        detail:
+          'Klan Flagship uchun "Omega Core" resursi, 3x Super Sample va faqat 12-darajadan o‘tganlar uchun maxsus "Omega Cape" hamda oltin Exosuit skini.',
+      },
+    ],
+  },
+];
+
+export interface EnemyType {
+  faction: 'Terminids' | 'Automatons' | 'Illuminate';
+  name: string;
+  tier: string;
+  armor: string;
+  ability: string;
+  counter: string;
+}
+
+export const NEW_ENEMY_TYPES: EnemyType[] = [
+  {
+    faction: 'Terminids',
+    name: 'Hive Lord (Yer Osti Giganti)',
+    tier: 'Apex Boss · 11–12 Daraja',
+    armor: 'Og‘ir Titan Zirhi',
+    ability: 'Yer ostidan chiqib butun jamoani sochib yuboradi va kislota favvorasini otadi.',
+    counter: 'EXO-75 Goliath + Orbital Flot Broadside + PL-90 Plasma Railgun.',
+  },
+  {
+    faction: 'Terminids',
+    name: 'Bile Matriarch (Kislota Onasi)',
+    tier: 'Elita · 12-Daraja',
+    armor: 'O‘rta / Og‘ir',
+    ability: 'Orqasidan doimiy ravishda Hunter va Spewerlar chiqarib turadi, o‘lganda kislota portlashi beradi.',
+    counter: 'CR-12 Cryo-Thrower bilan muzlatib, Eagle Napalm bilan yo‘q qilish.',
+  },
+  {
+    faction: 'Terminids',
+    name: 'Shadow Stalker Pack',
+    tier: 'Yashirin Ovchi',
+    armor: 'Yengil',
+    ability: '3–4 tasi birga ko‘rinmas bo‘lib, avval Super Helperlar va Turellarni orqadan buzishga harakat qiladi.',
+    counter: 'HD-08 Gologramma Tuzoq va Shlem Thermal Vizor HUD.',
+  },
+  {
+    faction: 'Automatons',
+    name: 'Siege Dreadnought Walker',
+    tier: 'Apex Boss · 11–12 Daraja',
+    armor: 'Super Og‘ir Reaktiv Zirh',
+    ability: 'Orqasida o‘rnatilgan Stratagem Jammer va oldida qo‘sh lazer to‘piga ega gigant yuruvchi qal’a.',
+    counter: 'Orbital Ion Overcharge (qalqonni o‘chirish) + Twin Railcannon Volley.',
+  },
+  {
+    faction: 'Automatons',
+    name: 'Jammer Drone Carrier',
+    tier: 'Elita Havo Kemasi',
+    armor: 'O‘rta Zirh',
+    ability: 'Havoda uchib yurib, 50m radiusda stratagemlarni vaqtincha bloklaydi va Gunship chiqaradi.',
+    counter: 'SM-6 "Swarm" Aqlli Mikro-Raketa yoki Anti-Jammer Antenna.',
+  },
+  {
+    faction: 'Automatons',
+    name: 'Obsidian Berserker Squad',
+    tier: 'Elita Piyoda · 12-Daraja',
+    armor: 'O‘rta-Og‘ir',
+    ability: 'Olovga va oddiy o‘qlarga chidamli arra-qo‘lli robotlar — Shield Dome ichiga yorib kirishga urinadi.',
+    counter: 'ARC-X4 Zanjirli Tesla To‘pi bilan falaj qilish.',
+  },
+  {
+    faction: 'Illuminate',
+    name: 'Leviathan Void-Ship',
+    tier: 'Apex Boss · 11–12 Daraja',
+    armor: 'Energiya Qalqon + Og‘ir Korpus',
+    ability: 'Osmonda suzib yurib yerga plazma nurlari otadi va pastdagi qo‘shinlarni teleport qiladi.',
+    counter: 'Orbital Lazer To‘ri + Destroyer Supporter koordinatsiyasi.',
+  },
+  {
+    faction: 'Illuminate',
+    name: 'Mind-Control Obelisk',
+    tier: 'Elita Inshoot / Dron',
+    armor: 'Qalqonli',
+    ability: 'Boshqaruv to‘lqinini tarqatib, SEAF va Super Helperlarni qisqa muddatga chalg‘itadi (invert controls).',
+    counter: 'Anti-Jammer Antenna signali uni neytrallaydi.',
+  },
+  {
+    faction: 'Illuminate',
+    name: 'Phase Assassin',
+    tier: 'Elita Ovchi · 12-Daraja',
+    armor: 'Yengil + Teleport',
+    ability: 'Qisqa masofaga chaqmoqdek teleport bo‘lib, snayper va Support o‘yinchilarga hujum qiladi.',
+    counter: 'MD-14 Avtonom Mina-Dron To‘dasi va Cryo-Thrower.',
+  },
+];
+
+export const DIFFICULTY_11 = DIFFICULTY_LEVELS[0];
