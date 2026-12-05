@@ -18,6 +18,7 @@ export const UI_TEXT: Record<
       armor: string;
       levels: string;
       enemies: string;
+      missions: string;
     };
     kicker: {
       supporter: string;
@@ -34,6 +35,7 @@ export const UI_TEXT: Record<
       armor: string;
       levels: string;
       enemies: string;
+      missions: string;
     };
     title: {
       supporter: string;
@@ -48,6 +50,7 @@ export const UI_TEXT: Record<
       armor: string;
       levels: string;
       enemies: string;
+      missions: string;
     };
     upvote: string;
     upvoted: string;
@@ -70,6 +73,7 @@ export const UI_TEXT: Record<
       armor: 'Armor',
       levels: '11–12 Daraja',
       enemies: 'Dushmanlar',
+      missions: 'Missiyalar',
     },
     kicker: {
       supporter: '01 · SUPER DESTROYER COMMAND CENTER',
@@ -86,6 +90,7 @@ export const UI_TEXT: Record<
       armor: '11 · ARMOR CUSTOMIZATION',
       levels: '12 · YANGI QIYINLIK DARAJALARI (11 VA 12-LEVEL)',
       enemies: '13 · YANGI DUSHMANLAR TURLARI (11–12 DARAJA TAHDIDLARI)',
+      missions: '14 · YANGI MISSIYALAR (ZERIKMASLIK UCHUN 6 TA YANGI REJIM)',
     },
     title: {
       supporter: 'Destroyer Supporter Roli',
@@ -100,6 +105,7 @@ export const UI_TEXT: Record<
       armor: 'Zirh, Shlem HUD va Plash Modifikatsiyalari',
       levels: 'Galactic Purge (11) & Omega Extinction (12)',
       enemies: 'Yangi Boss va Elita Dushmanlar',
+      missions: 'Zerikmaslik Uchun 6 ta Yangi Missiya Rejimi',
     },
     upvote: 'Ovoz berish',
     upvoted: 'Ovoz berildi',
@@ -121,6 +127,7 @@ export const UI_TEXT: Record<
       armor: 'Armor',
       levels: 'Lvl 11–12',
       enemies: 'Enemies',
+      missions: 'Missions',
     },
     kicker: {
       supporter: '01 · SUPER DESTROYER COMMAND CENTER',
@@ -137,6 +144,7 @@ export const UI_TEXT: Record<
       armor: '11 · ARMOR CUSTOMIZATION',
       levels: '12 · NEW DIFFICULTY TIERS (LEVEL 11 & 12)',
       enemies: '13 · NEW ENEMY TYPES & APEX BOSSES',
+      missions: '14 · NEW MISSION TYPES (6 FRESH GAME MODES)',
     },
     title: {
       supporter: 'Destroyer Supporter Role',
@@ -151,6 +159,7 @@ export const UI_TEXT: Record<
       armor: 'Modular Armor, Helmet HUD & Cape Perks',
       levels: 'Galactic Purge (11) & Omega Extinction (12)',
       enemies: 'New Apex Bosses & Elite Enemies',
+      missions: '6 New Mission Types (Ship Boarding, Convoy, Endless & More)',
     },
     upvote: 'Upvote',
     upvoted: 'Upvoted',

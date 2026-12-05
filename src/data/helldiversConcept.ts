@@ -1043,4 +1043,70 @@ export const NEW_BOOSTERS: BoosterIdea[] = [
   },
 ];
 
+export interface MissionIdea {
+  id: string;
+  name: string;
+  tag: string;
+  duration: string;
+  mechanics: string;
+  bestLoadout: string;
+}
+
+export const NEW_MISSIONS: MissionIdea[] = [
+  {
+    id: 'mis-boarding',
+    name: 'Super Destroyer Qamalda (Ship Boarding)',
+    tag: 'ORBITAL JANG · YANGI',
+    duration: '20–30 daqiqa',
+    mechanics:
+      'Dushmanlar orbitadagi Super Destroyer yoki Klan Flagship angariga desant tashlaydi! Jamoa kema ichidagi reaktor va ko‘prikni himoya qiladi, Supporter esa qo‘shni kemadan korpusga yopishgan dushmanlarni tozalaydi.',
+    bestLoadout: 'Super Helperlar, Mobil Bunker, Arc-X4 Tesla, Shotguns',
+  },
+  {
+    id: 'mis-convoy',
+    name: 'Mega-Karvon Kuzatuvi (Armored Convoy)',
+    tag: 'HARAKATLI · 3 KM YO‘L',
+    duration: '25–35 daqiqa',
+    mechanics:
+      'Yadroviy reaktor ortilgan gigant SEAF karvonini 3 km masofadagi evakuatsiya bazasigacha olib o‘tish. Yo‘lda Jammerlarni buzib, karvon shikastlanganda ta’mirlash dronlari bilan tuzatib borish kerak.',
+    bestLoadout: 'EXO-75 Goliath (2-kishilik), APC-80 Bastion, RD-04 Ta’mirlash Droni',
+  },
+  {
+    id: 'mis-underground',
+    name: 'Yer Osti G‘orlari & Deep Core Tozalash',
+    tag: 'STRATEGEMSIZ HUDUD',
+    duration: '30–40 daqiqa',
+    mechanics:
+      'Orbitadan bomba tushmaydigan chuqur yer osti tunnellari va bot bunkerlariga tushish! Faqat kirishda olib tushilgan Support qurollar, Turel Ammo Backpack va Super Helperlarga tayanib jang qilinadi.',
+    bestLoadout: 'Turret Ammo Backpack, Cryo-Thrower, Super Helperlar, EXO-60 Pyroclast',
+  },
+  {
+    id: 'mis-titan-hunt',
+    name: 'Apex Boss Ovi (3x Titan Blitz)',
+    tag: 'BOSS RUSH · 11–12 DARAJA',
+    duration: '25 daqiqa',
+    mechanics:
+      'Xaritada yurgan 3 ta gigant Bossni (*Hive Lord*, *Siege Dreadnought*, *Leviathan*) topib yo‘q qilish. Har bir Bossda shaxsiy Jammer bor — avval Anti-Jammer Antenna, keyin Flot Broadside ishlatiladi.',
+    bestLoadout: 'Destroyer Supporter, Orbital Flot Broadside, PL-90 Plasma Railgun',
+  },
+  {
+    id: 'mis-endless',
+    name: 'Oxirgi Qal’a: Cheksiz To‘lqin (Endless Siege)',
+    tag: 'SURVIVAL · REKORD',
+    duration: 'Cheksiz (har 3 to‘lqinda chiqish)',
+    mechanics:
+      '4 tomondan tobora kuchayib keladigan dushman to‘lqinlariga qarshi kichik qal’ani ushlab turish. Har 3 to‘lqinda evakuatsiya chaqirish yoki kattaroq mukofot uchun davom etish mumkin.',
+    bestLoadout: 'SD-15 Shield Dome, Mobil Bunker, Turel Ammo Backpack, Klan Bayrog‘i',
+  },
+  {
+    id: 'mis-orbital-lift',
+    name: 'Kosmik Lift Himoyasi (Orbital Elevator)',
+    tag: 'KLAN & SEAF · MASSIVE',
+    duration: '30 daqiqa',
+    mechanics:
+      'Sayyoradan minglab fuqarolar va resurslarni orbitaga olib chiqadigan gigant Kosmik Lift ustunlarini himoya qilish va yoqilg‘i vagonlarini yetkazish. SEAF askarlari sizga Team Reload qiladi.',
+    bestLoadout: 'RV-9 Hover-Bayk, HD-08 Gologramma Tuzoq, Twin Railcannon Volley',
+  },
+];
+
 export const DIFFICULTY_11 = DIFFICULTY_LEVELS[0];

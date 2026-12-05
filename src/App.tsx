@@ -17,6 +17,7 @@ import {
   ThumbsUp,
   Truck,
   Globe,
+  Compass,
 } from 'lucide-react';
 import {
   IDEAS_POSTS,
@@ -31,6 +32,7 @@ import {
   DIFFICULTY_LEVELS,
   NEW_ENEMY_TYPES,
   NEW_BOOSTERS,
+  NEW_MISSIONS,
   type StratagemCategory,
   type EnemyType,
 } from './data/helldiversConcept';
@@ -350,6 +352,7 @@ function HelldiversPost({ onBack }: { onBack: () => void }) {
             <a href="#armor" className="nav-link">{t.nav.armor}</a>
             <a href="#level-11" className="nav-link">{t.nav.levels}</a>
             <a href="#dushmanlar" className="nav-link">{t.nav.enemies}</a>
+            <a href="#missiyalar" className="nav-link">{t.nav.missions}</a>
           </nav>
           <button
             type="button"
@@ -1365,6 +1368,80 @@ function HelldiversPost({ onBack }: { onBack: () => void }) {
                   </article>
                 );
               })}
+            </div>
+          </div>
+        </section>
+
+        {/* 14. Yangi Missiyalar */}
+        <section id="missiyalar" className="section" style={{ borderBottom: 'none' }}>
+          <div className="container">
+            <div className="section-header">
+              <div>
+                <span className="section-kicker" style={{ color: 'var(--accent-superearth)' }}>
+                  {t.kicker.missions}
+                </span>
+                <h2 className="section-title">{t.title.missions}</h2>
+                <p className="section-desc">
+                  {lang === 'uz'
+                    ? 'Bir xil bayroq ko‘tarish va uya portlatishdan zerikkanlar uchun: kema ichidagi janglar, 3 km karvon kuzatuvi, yer osti g‘orlari va cheksiz to‘lqin rejimlari.'
+                    : 'For Helldivers tired of repeating the same objectives: ship boarding, 3km armored convoys, stratagem-free underground hives, and endless siege.'}
+                </p>
+              </div>
+            </div>
+
+            <div className="grid-2">
+              {NEW_MISSIONS.map((mis) => (
+                <article
+                  key={mis.id}
+                  className="panel"
+                  style={{ borderLeft: '4px solid var(--accent-superearth)', display: 'flex', flexDirection: 'column', gap: 10 }}
+                >
+                  <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
+                    <span
+                      style={{
+                        display: 'inline-flex',
+                        alignItems: 'center',
+                        gap: 6,
+                        fontFamily: 'var(--font-mono)',
+                        fontSize: 11,
+                        color: 'var(--accent-superearth)',
+                        fontWeight: 700,
+                      }}
+                    >
+                      <Compass size={13} />
+                      {mis.tag}
+                    </span>
+                    <span className="tag-chip" style={{ fontSize: 11 }}>{mis.duration}</span>
+                  </div>
+
+                  <h3 style={{ fontSize: 19 }}>{mis.name}</h3>
+                  <p style={{ fontSize: 14, color: 'var(--text-secondary)' }}>{mis.mechanics}</p>
+
+                  <div
+                    style={{
+                      padding: 10,
+                      background: 'var(--bg-elevated)',
+                      borderRadius: 4,
+                      fontSize: 12,
+                      color: 'var(--accent-cyan)',
+                    }}
+                  >
+                    <strong>Tavsiya etilgan Loadout:</strong> {mis.bestLoadout}
+                  </div>
+
+                  <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+                    <button
+                      type="button"
+                      className={`filter-btn ${votedIds[mis.id] ? 'active' : ''}`}
+                      onClick={() => handleUpvote(mis.id)}
+                      style={{ padding: '5px 10px', fontSize: 12, display: 'inline-flex', alignItems: 'center', gap: 5 }}
+                    >
+                      <ThumbsUp size={13} />
+                      {votedIds[mis.id] ? t.upvoted : t.upvote} ({upvotes[mis.id] ?? 15})
+                    </button>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </section>
