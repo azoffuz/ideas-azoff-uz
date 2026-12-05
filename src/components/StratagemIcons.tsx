@@ -26,7 +26,10 @@ export type StratagemIconId =
   | 'clan-planet-beacon'
   | 'tac-holo-decoy'
   | 'orbital-laser-web'
-  | 'tac-mine-drone';
+  | 'tac-mine-drone'
+  | 'veh-apc-bastion'
+  | 'veh-titan-tank'
+  | 'veh-hover-bike';
 
 interface IconProps {
   id: StratagemIconId;
@@ -343,6 +346,41 @@ export const StratagemSvgIcon: React.FC<IconProps> = ({ id, color, size = 44 }) 
           <circle cx="18" cy="46" r="4" fill={color} />
           <circle cx="32" cy="48" r="4" fill={color} />
           <circle cx="46" cy="46" r="4" fill={color} />
+        </svg>
+      );
+
+    case 'veh-apc-bastion':
+      return (
+        <svg {...common}>
+          <path d="M10 38L16 24H46L54 34V38H10Z" stroke={color} strokeWidth="3" strokeLinejoin="round" />
+          <rect x="26" y="16" width="14" height="8" rx="1.5" fill={color} />
+          <line x1="40" y1="20" x2="54" y2="20" stroke={color} strokeWidth="3" strokeLinecap="round" />
+          <circle cx="18" cy="44" r="5" stroke={color} strokeWidth="3" />
+          <circle cx="32" cy="44" r="5" stroke={color} strokeWidth="3" />
+          <circle cx="46" cy="44" r="5" stroke={color} strokeWidth="3" />
+        </svg>
+      );
+
+    case 'veh-titan-tank':
+      return (
+        <svg {...common}>
+          <rect x="10" y="34" width="44" height="14" rx="6" stroke={color} strokeWidth="3" />
+          <path d="M18 34L22 20H40L44 34" stroke={color} strokeWidth="3" strokeLinejoin="round" />
+          <line x1="40" y1="25" x2="58" y2="25" stroke={color} strokeWidth="4" strokeLinecap="round" />
+          <circle cx="18" cy="41" r="2.5" fill={color} />
+          <circle cx="27" cy="41" r="2.5" fill={color} />
+          <circle cx="36" cy="41" r="2.5" fill={color} />
+          <circle cx="45" cy="41" r="2.5" fill={color} />
+        </svg>
+      );
+
+    case 'veh-hover-bike':
+      return (
+        <svg {...common}>
+          <path d="M12 36L24 26H44L54 34L42 38H12Z" stroke={color} strokeWidth="3" strokeLinejoin="round" />
+          <line x1="28" y1="26" x2="34" y2="16" stroke={color} strokeWidth="3" strokeLinecap="round" />
+          <path d="M14 46H28M36 46H50" stroke={color} strokeWidth="2.5" strokeLinecap="round" strokeDasharray="4 3" />
+          <circle cx="48" cy="34" r="2.5" fill={color} />
         </svg>
       );
   }

@@ -590,6 +590,53 @@ export const STRATAGEMS: StratagemItem[] = [
       'Helldiverlar va Super Helperlarga tegmaydi — do‘stona olov (friendly fire) xavfi 0%.',
     ],
   },
+  {
+    id: 'veh-apc-bastion',
+    name: 'APC-80 "Bastion" (4-Kishilik Transport)',
+    category: 'cyan',
+    categoryLabel: 'Transport · 4 Kishi',
+    icon: 'veh-apc-bastion',
+    code: ['L', 'D', 'R', 'U', 'D', 'R'],
+    cooldown: '450s',
+    uses: '2 marta',
+    exclusiveTo: '4 kishilik jamoa uchun',
+    summary:
+      'Zirhli 6-g‘ildirakli transport: haydovchi, yuqori Autocannon minorachi va yon tuynuklardan o‘t ochadigan 2 nafar yo‘lovchi.',
+    mechanics: [
+      'Ichida 2 ta zaxira Resupply qutisi va Super Helperlarni olib yurish joyi bor.',
+    ],
+  },
+  {
+    id: 'veh-titan-tank',
+    name: 'TD-110 "Titan" Og‘ir Tank (2–3 Kishi)',
+    category: 'cyan',
+    categoryLabel: 'Transport · Og‘ir Tank',
+    icon: 'veh-titan-tank',
+    code: ['L', 'D', 'R', 'U', 'R', 'R', 'D'],
+    cooldown: '500s',
+    uses: '1–2 marta',
+    exclusiveTo: '2–3 kishilik ekipaj',
+    summary:
+      '120mm zirh teshuvchi bosh to‘p, koaksial pulemyot va qo‘mondon lazer belgilagichiga ega og‘ir gusenitsali tank.',
+    mechanics: [
+      'Bile Titan va Factory Striderlarni 2 ta aniq zarbada yo‘q qiladi; minalar va kichik zarbalarga chidamli.',
+    ],
+  },
+  {
+    id: 'veh-hover-bike',
+    name: 'RV-9 "Valkyrie" Razvedka Hover-Bayk',
+    category: 'cyan',
+    categoryLabel: 'Transport · Tezkor',
+    icon: 'veh-hover-bike',
+    code: ['L', 'U', 'R', 'D', 'L'],
+    cooldown: '180s',
+    uses: '3 marta',
+    summary:
+      'Suv, botqoq va kislota ko‘llari ustidan uchib o‘ta oladigan yengil 1–2 kishilik havo mototsikli.',
+    mechanics: [
+      'Xaritada Sample yig‘ish va Jammer tomon tezkor yorib kirish uchun ideal.',
+    ],
+  },
 ];
 
 export const EXOSUIT_UPGRADES: ExosuitUpgrade[] = [
@@ -959,6 +1006,40 @@ export const NEW_ENEMY_TYPES: EnemyType[] = [
     armor: 'Yengil + Teleport',
     ability: 'Qisqa masofaga chaqmoqdek teleport bo‘lib, snayper va Support o‘yinchilarga hujum qiladi.',
     counter: 'MD-14 Avtonom Mina-Dron To‘dasi va Cryo-Thrower.',
+  },
+];
+
+export interface BoosterIdea {
+  id: string;
+  name: string;
+  tag: string;
+  effect: string;
+}
+
+export const NEW_BOOSTERS: BoosterIdea[] = [
+  {
+    id: 'helper-shielding',
+    name: 'Super Helper Energiya Qalqoni',
+    tag: 'SUPER HELPER',
+    effect: 'Yoningizdagi Super Helperlar va SEAF askarlariga +50% HP hamda engil energiya qalqoni beradi.',
+  },
+  {
+    id: 'instant-extract',
+    name: 'Tezkor Evakuatsiya Mayog‘i',
+    tag: 'EVAKUATSIYA',
+    effect: 'Pelican-1 qo‘nish vaqtini 45 soniyaga qisqartiradi va qo‘nish zonasini avtomatik tutun bilan yopadi.',
+  },
+  {
+    id: 'fleet-radar',
+    name: 'Flot Orbital Skaneri',
+    tag: 'FLOT · RAZVEDKA',
+    effect: 'Missiya boshidayoq barcha Jammer, Stalker uyalari va Super Sample nuqtalarini xaritada ko‘rsatadi.',
+  },
+  {
+    id: 'turret-overclock',
+    name: 'Turel Overclock Moduli',
+    tag: 'TURELLAR',
+    effect: 'Barcha Sentry turellarning o‘q otish tezligini +20%, o‘q sig‘imini esa +35% oshiradi.',
   },
 ];
 

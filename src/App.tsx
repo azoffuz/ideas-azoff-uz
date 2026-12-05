@@ -14,6 +14,9 @@ import {
   Sparkles,
   Flag,
   Skull,
+  ThumbsUp,
+  Truck,
+  Globe,
 } from 'lucide-react';
 import {
   IDEAS_POSTS,
@@ -27,10 +30,14 @@ import {
   ARMOR_CUSTOMIZATIONS,
   DIFFICULTY_LEVELS,
   NEW_ENEMY_TYPES,
+  NEW_BOOSTERS,
   type StratagemCategory,
   type EnemyType,
 } from './data/helldiversConcept';
 import { StratagemSvgIcon } from './components/StratagemIcons';
+import { StratagemHeroGame } from './components/StratagemHeroGame';
+import { LoadoutBuilder } from './components/LoadoutBuilder';
+import { UI_TEXT, type Lang } from './data/i18n';
 
 const CATEGORY_COLOR: Record<StratagemCategory, string> = {
   orange: '#F97316',
@@ -222,19 +229,53 @@ function HomeIdeasPage({ onOpenPost }: { onOpenPost: (path: string) => void }) {
 }
 
 function HelldiversPost({ onBack }: { onBack: () => void }) {
+  const [lang, setLang] = useState<Lang>('uz');
   const [supporterActive, setSupporterActive] = useState(true);
   const [selectedFilter, setSelectedFilter] = useState<'all' | StratagemCategory>('all');
-  const [subMenu, setSubMenu] = useState<'all' | 'exo' | 'orbital' | 'tactical' | 'exclusive'>('all');
+  const [subMenu, setSubMenu] = useState<'all' | 'exo' | 'orbital' | 'tactical' | 'exclusive' | 'vehicle'>('all');
   const [selectedStratagemId, setSelectedStratagemId] = useState<string>(STRATAGEMS[0].id);
   const [selectedHelperId, setSelectedHelperId] = useState<string>(HELPER_PROFILES[0].id);
   const [selectedExoId, setSelectedExoId] = useState<string>(EXOSUIT_UPGRADES[4].id);
   const [selectedLevel, setSelectedLevel] = useState<11 | 12>(12);
   const [selectedFaction, setSelectedFaction] = useState<'all' | EnemyType['faction']>('all');
+  const [upvotes, setUpvotes] = useState<Record<string, number>>(() => {
+    try {
+      const saved = localStorage.getItem('hd2_upvotes');
+      return saved ? JSON.parse(saved) : {};
+    } catch {
+      return {};
+    }
+  });
+  const [votedIds, setVotedIds] = useState<Record<string, boolean>>(() => {
+    try {
+      const saved = localStorage.getItem('hd2_voted');
+      return saved ? JSON.parse(saved) : {};
+    } catch {
+      return {};
+    }
+  });
+
+  const t = UI_TEXT[lang];
+
+  const handleUpvote = (id: string) => {
+    const already = Boolean(votedIds[id]);
+    const nextVoted = { ...votedIds, [id]: !already };
+    const nextUpvotes = { ...upvotes, [id]: Math.max(0, (upvotes[id] ?? 12) + (already ? -1 : 1)) };
+    setVotedIds(nextVoted);
+    setUpvotes(nextUpvotes);
+    try {
+      localStorage.setItem('hd2_voted', JSON.stringify(nextVoted));
+      localStorage.setItem('hd2_upvotes', JSON.stringify(nextUpvotes));
+    } catch {
+      // Ignore storage errors
+    }
+  };
 
   const filteredStratagems = useMemo(() => {
     return STRATAGEMS.filter((item) => {
       if (selectedFilter !== 'all' && item.category !== selectedFilter) return false;
       if (subMenu === 'exo') return item.id.startsWith('exo-');
+      if (subMenu === 'vehicle') return item.id.startsWith('veh-');
       if (subMenu === 'orbital') return item.id.startsWith('orbital-') || item.id.startsWith('eagle-');
       if (subMenu === 'tactical') return item.id.startsWith('tac-') || item.id.startsWith('turret-');
       if (subMenu === 'exclusive') return Boolean(item.exclusiveTo);
@@ -294,38 +335,32 @@ function HelldiversPost({ onBack }: { onBack: () => void }) {
               style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '5px 10px', fontSize: 12 }}
             >
               <ArrowLeft size={13} />
-              Bosh sahifa
+              {t.backHome}
             </button>
           </div>
           <nav className="nav-links" aria-label="Bo‘limlar">
-            <a href="#supporter" className="nav-link">
-              Destroyer Supporter
-            </a>
-            <a href="#flotlar" className="nav-link">
-              Flotlar &amp; SEAF
-            </a>
-            <a href="#klanlar" className="nav-link">
-              Klanlar
-            </a>
-            <a href="#helpers" className="nav-link">
-              Super Helperlar
-            </a>
-            <a href="#stratagems" className="nav-link">
-              Stratagemlar
-            </a>
-            <a href="#turret-exo" className="nav-link">
-              Turel &amp; Exosuit
-            </a>
-            <a href="#armor" className="nav-link">
-              Armor
-            </a>
-            <a href="#level-11" className="nav-link">
-              11–12 Daraja
-            </a>
-            <a href="#dushmanlar" className="nav-link">
-              Dushmanlar
-            </a>
+            <a href="#supporter" className="nav-link">{t.nav.supporter}</a>
+            <a href="#flotlar" className="nav-link">{t.nav.fleet}</a>
+            <a href="#klanlar" className="nav-link">{t.nav.clans}</a>
+            <a href="#helpers" className="nav-link">{t.nav.helpers}</a>
+            <a href="#stratagems" className="nav-link">{t.nav.stratagems}</a>
+            <a href="#hero-game" className="nav-link">{t.nav.heroGame}</a>
+            <a href="#loadout" className="nav-link">{t.nav.loadout}</a>
+            <a href="#vehicles" className="nav-link">{t.nav.vehicles}</a>
+            <a href="#armor" className="nav-link">{t.nav.armor}</a>
+            <a href="#level-11" className="nav-link">{t.nav.levels}</a>
+            <a href="#dushmanlar" className="nav-link">{t.nav.enemies}</a>
           </nav>
+          <button
+            type="button"
+            className="filter-btn active"
+            onClick={() => setLang((l) => (l === 'uz' ? 'en' : 'uz'))}
+            style={{ display: 'inline-flex', alignItems: 'center', gap: 5, padding: '5px 10px', fontSize: 12, flexShrink: 0 }}
+            title="Switch Language / Tilni almashtirish"
+          >
+            <Globe size={13} />
+            {lang === 'uz' ? 'UZ' : 'EN'}
+          </button>
         </div>
       </header>
 
@@ -340,8 +375,8 @@ function HelldiversPost({ onBack }: { onBack: () => void }) {
               <span>Sana: {POST_META.publishedAt}</span>
               <span>O‘qish: {POST_META.readTime}</span>
             </div>
-            <h1>{POST_META.title}</h1>
-            <p className="hero-subtitle">{POST_META.subtitle}</p>
+            <h1>{t.heroTitle}</h1>
+            <p className="hero-subtitle">{t.heroSubtitle}</p>
             <div className="tag-row">
               {POST_META.tags.map((tag) => (
                 <span key={tag} className="tag-chip">
@@ -731,6 +766,7 @@ function HelldiversPost({ onBack }: { onBack: () => void }) {
                   { id: 'all', label: 'Hammasi' },
                   { id: 'orbital', label: 'Faqat Orbital / Eagle' },
                   { id: 'exo', label: 'Faqat Exosuitlar' },
+                  { id: 'vehicle', label: 'Faqat Transportlar' },
                   { id: 'tactical', label: 'Stealth / Tuzoq / Dron / Turel' },
                   { id: 'exclusive', label: 'Maxsus / Eksklyuziv' },
                 ].map((tab) => (
@@ -854,14 +890,62 @@ function HelldiversPost({ onBack }: { onBack: () => void }) {
                   {activeStratagem.summary}
                 </p>
 
-                <ul className="list-clean" style={{ fontSize: 13 }}>
+                <ul className="list-clean" style={{ fontSize: 13, marginBottom: 16 }}>
                   {activeStratagem.mechanics.map((m) => (
                     <li key={m}>{m}</li>
                   ))}
                 </ul>
+
+                <div style={{ paddingTop: 12, borderTop: '1px solid var(--border-subtle)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <button
+                    type="button"
+                    className={`filter-btn ${votedIds[activeStratagem.id] ? 'active' : ''}`}
+                    onClick={() => handleUpvote(activeStratagem.id)}
+                    style={{ display: 'inline-flex', alignItems: 'center', gap: 6, fontSize: 12 }}
+                  >
+                    <ThumbsUp size={14} />
+                    {votedIds[activeStratagem.id] ? t.upvoted : t.upvote} ({upvotes[activeStratagem.id] ?? 12})
+                  </button>
+                </div>
               </aside>
             </div>
             )}
+          </div>
+        </section>
+
+        {/* 4.5 Stratagem Hero Mini-Game */}
+        <section id="hero-game" className="section">
+          <div className="container">
+            <div className="section-header">
+              <div>
+                <span className="section-kicker">{t.kicker.heroGame}</span>
+                <h2 className="section-title">{t.title.heroGame}</h2>
+                <p className="section-desc">
+                  {lang === 'uz'
+                    ? 'Yangi Sabzirang, Orbital, Support Weapon va Transport stratagemlarining kodlarini klaviatura (WASD / Strelkalar) yoki tugmalar orqali tezkor terib mashq qiling.'
+                    : 'Practice entering the new Orange, Orbital, Support Weapon, and Vehicle stratagem codes using your keyboard (WASD / Arrows) or on-screen buttons.'}
+                </p>
+              </div>
+            </div>
+            <StratagemHeroGame lang={lang} />
+          </div>
+        </section>
+
+        {/* 4.6 6-Slot Loadout Builder */}
+        <section id="loadout" className="section">
+          <div className="container">
+            <div className="section-header">
+              <div>
+                <span className="section-kicker">{t.kicker.loadout}</span>
+                <h2 className="section-title">{t.title.loadout}</h2>
+                <p className="section-desc">
+                  {lang === 'uz'
+                    ? 'Destroyer Supporter faol bo‘lganda 6 ta stratagem slotidan foydalanib o‘z jamoaviy konsept-build’ingizni tuzing va nusxalab ulashing.'
+                    : 'Build your tactical 6-slot loadout with Destroyer Supporter active, pick your Super Helper & Booster, and copy the summary.'}
+                </p>
+              </div>
+            </div>
+            <LoadoutBuilder lang={lang} />
           </div>
         </section>
 
@@ -998,6 +1082,67 @@ function HelldiversPost({ onBack }: { onBack: () => void }) {
                   </div>
                 ))}
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 6.5 Yangi Transportlar & Boosterlar */}
+        <section id="vehicles" className="section">
+          <div className="container">
+            <div className="section-header">
+              <div>
+                <span className="section-kicker" style={{ color: 'var(--accent-cyan)' }}>
+                  {t.kicker.vehicles}
+                </span>
+                <h2 className="section-title">{t.title.vehicles}</h2>
+              </div>
+            </div>
+
+            <div className="grid-3" style={{ marginBottom: 32 }}>
+              {STRATAGEMS.filter((s) => s.id.startsWith('veh-')).map((veh) => (
+                <article key={veh.id} className="panel" style={{ borderTop: '3px solid var(--accent-cyan)' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12 }}>
+                    <div className="stratagem-icon-box" style={{ width: 52, height: 52 }}>
+                      <StratagemSvgIcon id={veh.icon} color="#38BDF8" size={38} />
+                    </div>
+                    <div>
+                      <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--accent-cyan)' }}>
+                        <Truck size={12} style={{ verticalAlign: 'middle', marginRight: 4 }} />
+                        {veh.categoryLabel}
+                      </div>
+                      <h3 style={{ fontSize: 17 }}>{veh.name}</h3>
+                    </div>
+                  </div>
+                  <p style={{ fontSize: 13, color: 'var(--text-secondary)', marginBottom: 10 }}>{veh.summary}</p>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <span className="tag-chip" style={{ fontSize: 11 }}>CD: {veh.cooldown}</span>
+                    <button
+                      type="button"
+                      className={`filter-btn ${votedIds[veh.id] ? 'active' : ''}`}
+                      onClick={() => handleUpvote(veh.id)}
+                      style={{ padding: '4px 9px', fontSize: 11, display: 'inline-flex', alignItems: 'center', gap: 4 }}
+                    >
+                      <ThumbsUp size={12} />
+                      {upvotes[veh.id] ?? 12}
+                    </button>
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--accent-superearth)', marginBottom: 12 }}>
+              {t.kicker.boosters} — {t.title.boosters}
+            </div>
+            <div className="grid-4">
+              {NEW_BOOSTERS.map((b) => (
+                <div key={b.id} className="panel" style={{ borderLeft: '3px solid var(--accent-superearth)' }}>
+                  <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10, color: 'var(--accent-superearth)', marginBottom: 4 }}>
+                    {b.tag}
+                  </div>
+                  <h4 style={{ fontSize: 16, marginBottom: 6 }}>{b.name}</h4>
+                  <p style={{ fontSize: 13, color: 'var(--text-secondary)' }}>{b.effect}</p>
+                </div>
+              ))}
             </div>
           </div>
         </section>
