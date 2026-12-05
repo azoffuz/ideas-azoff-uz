@@ -12,7 +12,17 @@ export type StratagemIconId =
   | 'helper-heavy-squad'
   | 'helper-orbital-sync'
   | 'turret-ammo-pack'
-  | 'exo-vanguard';
+  | 'exo-vanguard'
+  | 'exo-pyroclast'
+  | 'exo-goliath-2p'
+  | 'sw-plasma-rail'
+  | 'sw-arc-cannon'
+  | 'sw-cryo-thrower'
+  | 'sw-smart-missile'
+  | 'tac-repair-drone'
+  | 'tac-shield-dome'
+  | 'tac-bunker-pod'
+  | 'orbital-gravity-well';
 
 interface IconProps {
   id: StratagemIconId;
@@ -173,6 +183,119 @@ export const StratagemSvgIcon: React.FC<IconProps> = ({ id, color, size = 44 }) 
           <path d="M24 34L20 52M40 34L44 52" stroke={color} strokeWidth="3.5" strokeLinecap="round" />
           <line x1="15" y1="53" x2="25" y2="53" stroke={color} strokeWidth="3" strokeLinecap="round" />
           <line x1="39" y1="53" x2="49" y2="53" stroke={color} strokeWidth="3" strokeLinecap="round" />
+        </svg>
+      );
+
+    case 'exo-pyroclast':
+      return (
+        <svg {...common}>
+          <rect x="20" y="16" width="24" height="18" rx="3" stroke={color} strokeWidth="3" />
+          <path d="M32 6C32 6 38 11 38 15H26C26 11 32 6 32 6Z" fill={color} />
+          <path d="M8 22H20V28H8L5 25L8 22Z" fill={color} />
+          <path d="M44 22H56L59 25L56 28H44V22Z" fill={color} />
+          <path d="M24 34L19 52M40 34L45 52" stroke={color} strokeWidth="3.5" strokeLinecap="round" />
+          <line x1="14" y1="53" x2="24" y2="53" stroke={color} strokeWidth="3" strokeLinecap="round" />
+          <line x1="40" y1="53" x2="50" y2="53" stroke={color} strokeWidth="3" strokeLinecap="round" />
+        </svg>
+      );
+
+    case 'exo-goliath-2p':
+      return (
+        <svg {...common}>
+          <rect x="14" y="16" width="36" height="22" rx="4" stroke={color} strokeWidth="3" />
+          <rect x="22" y="7" width="20" height="9" rx="2" fill={color} />
+          <circle cx="24" cy="26" r="3" fill={color} />
+          <circle cx="40" cy="26" r="3" fill={color} />
+          <line x1="6" y1="24" x2="14" y2="24" stroke={color} strokeWidth="4" strokeLinecap="round" />
+          <line x1="50" y1="24" x2="58" y2="24" stroke={color} strokeWidth="4" strokeLinecap="round" />
+          <path d="M22 38L16 55M42 38L48 55" stroke={color} strokeWidth="4" strokeLinecap="round" />
+          <line x1="10" y1="55" x2="23" y2="55" stroke={color} strokeWidth="3.5" strokeLinecap="round" />
+          <line x1="41" y1="55" x2="54" y2="55" stroke={color} strokeWidth="3.5" strokeLinecap="round" />
+        </svg>
+      );
+
+    case 'sw-plasma-rail':
+      return (
+        <svg {...common}>
+          <rect x="8" y="27" width="36" height="10" rx="2" stroke={color} strokeWidth="3" />
+          <line x1="44" y1="30" x2="56" y2="30" stroke={color} strokeWidth="3" strokeLinecap="round" />
+          <line x1="44" y1="34" x2="56" y2="34" stroke={color} strokeWidth="3" strokeLinecap="round" />
+          <circle cx="26" cy="32" r="3" fill={color} />
+          <path d="M18 37L14 50H22L24 37" stroke={color} strokeWidth="2.5" strokeLinejoin="round" />
+          <path d="M30 16L36 22L30 22L34 12" stroke={color} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      );
+
+    case 'sw-arc-cannon':
+      return (
+        <svg {...common}>
+          <path d="M10 34H34L42 26H52" stroke={color} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M22 34L18 48H26L28 34" stroke={color} strokeWidth="2.5" strokeLinejoin="round" />
+          <path d="M48 16L42 24L50 24L44 34" stroke={color} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx="54" cy="26" r="4" fill={color} />
+        </svg>
+      );
+
+    case 'sw-cryo-thrower':
+      return (
+        <svg {...common}>
+          <rect x="10" y="26" width="28" height="10" rx="2" stroke={color} strokeWidth="3" />
+          <line x1="38" y1="31" x2="48" y2="31" stroke={color} strokeWidth="3" strokeLinecap="round" />
+          <path d="M52 22V40M44 26L58 36M58 26L44 36" stroke={color} strokeWidth="2.5" strokeLinecap="round" />
+          <rect x="14" y="36" width="10" height="12" rx="2" fill={color} fillOpacity="0.35" stroke={color} strokeWidth="2" />
+        </svg>
+      );
+
+    case 'sw-smart-missile':
+      return (
+        <svg {...common}>
+          <rect x="12" y="20" width="32" height="16" rx="3" stroke={color} strokeWidth="3" />
+          <circle cx="48" cy="24" r="2.5" fill={color} />
+          <circle cx="53" cy="28" r="2.5" fill={color} />
+          <circle cx="48" cy="32" r="2.5" fill={color} />
+          <path d="M22 36L18 50H26L28 36" stroke={color} strokeWidth="2.5" strokeLinejoin="round" />
+          <circle cx="50" cy="14" r="4" stroke={color} strokeWidth="2" strokeDasharray="3 2" />
+        </svg>
+      );
+
+    case 'tac-repair-drone':
+      return (
+        <svg {...common}>
+          <circle cx="32" cy="28" r="10" stroke={color} strokeWidth="3" />
+          <line x1="10" y1="20" x2="24" y2="20" stroke={color} strokeWidth="3" strokeLinecap="round" />
+          <line x1="40" y1="20" x2="54" y2="20" stroke={color} strokeWidth="3" strokeLinecap="round" />
+          <path d="M32 23V33M27 28H37" stroke={color} strokeWidth="3" strokeLinecap="round" />
+          <path d="M22 46L32 40L42 46" stroke={color} strokeWidth="2.5" strokeLinecap="round" />
+        </svg>
+      );
+
+    case 'tac-shield-dome':
+      return (
+        <svg {...common}>
+          <path d="M12 44C12 24 21 14 32 14C43 14 52 24 52 44" stroke={color} strokeWidth="3" />
+          <path d="M20 44C20 30 25 22 32 22C39 22 44 30 44 44" stroke={color} strokeWidth="2" strokeDasharray="4 3" />
+          <line x1="8" y1="46" x2="56" y2="46" stroke={color} strokeWidth="3.5" strokeLinecap="round" />
+          <circle cx="32" cy="46" r="4" fill={color} />
+        </svg>
+      );
+
+    case 'tac-bunker-pod':
+      return (
+        <svg {...common}>
+          <path d="M12 46L18 24H46L52 46H12Z" stroke={color} strokeWidth="3" strokeLinejoin="round" />
+          <rect x="24" y="30" width="16" height="6" fill={color} />
+          <line x1="8" y1="50" x2="56" y2="50" stroke={color} strokeWidth="3" strokeLinecap="round" />
+          <path d="M32 10V20M27 15L32 20L37 15" stroke={color} strokeWidth="2.5" strokeLinecap="round" />
+        </svg>
+      );
+
+    case 'orbital-gravity-well':
+      return (
+        <svg {...common}>
+          <circle cx="32" cy="34" r="6" fill={color} />
+          <circle cx="32" cy="34" r="14" stroke={color} strokeWidth="2.5" strokeDasharray="5 4" />
+          <circle cx="32" cy="34" r="22" stroke={color} strokeWidth="2" opacity="0.55" />
+          <path d="M16 14L24 22M48 14L40 22M16 54L24 46M48 54L40 46" stroke={color} strokeWidth="2.5" strokeLinecap="round" />
         </svg>
       );
   }

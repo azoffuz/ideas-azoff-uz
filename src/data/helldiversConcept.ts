@@ -1,6 +1,19 @@
 import type { StratagemIconId } from '../components/StratagemIcons';
 
-export type StratagemCategory = 'orange' | 'red' | 'cyan' | 'green';
+export type StratagemCategory = 'orange' | 'red' | 'cyan' | 'green' | 'support';
+
+export interface IdeaPostSummary {
+  slug: string;
+  path: string;
+  number: string;
+  title: string;
+  summary: string;
+  category: string;
+  date: string;
+  readTime: string;
+  highlights: string[];
+  tags: string[];
+}
 
 export interface StratagemItem {
   id: string;
@@ -8,7 +21,7 @@ export interface StratagemItem {
   category: StratagemCategory;
   categoryLabel: string;
   icon: StratagemIconId;
-  code: string[]; // 'U' | 'D' | 'L' | 'R'
+  code: string[];
   cooldown: string;
   uses: string;
   summary: string;
@@ -19,10 +32,15 @@ export interface StratagemItem {
 export interface ExosuitUpgrade {
   id: string;
   name: string;
+  crewSize: string;
   role: string;
   baseWeaponry: string;
   extraModuleTitle: string;
   extraModuleDesc: string;
+  crewRoles?: {
+    seat: string;
+    controls: string;
+  }[];
   upgrades: {
     slot: string;
     title: string;
@@ -45,17 +63,33 @@ export interface HelperTrainingProfile {
   booster: string;
 }
 
+export const IDEAS_POSTS: IdeaPostSummary[] = [
+  {
+    slug: 'helldivers2',
+    path: '/helldivers2',
+    number: 'KONSEPT #01',
+    title: 'HELLDIVERS 2: Destroyer Supporter, Flotlar, Super Helperlar va 11-Daraja',
+    summary:
+      'Super Destroyer Command Center roli (-90% Eagle Rearm, +2 stratagem, Anti-Jammer Antenna), Flotilla mexanikasi, Sabzirang Super Helperlar, yangi Support Weaponlar, 2-kishilik Goliath Exosuiti, Turel Ammo Backpack va 11-qiyinlik darajasi.',
+    category: 'O‘yin Dizayni · Helldivers 2',
+    date: '2026-12-05',
+    readTime: '9 daqiqa',
+    highlights: ['22 ta Stratagem & SVG ikon', '5 ta Exosuit (1 tasi 2-kishilik)', 'Level 11: Galactic Purge'],
+    tags: ['Helldivers 2', 'Super Destroyer', 'Flotlar', 'Support Weapons', 'Level 11'],
+  },
+];
+
 export const POST_META = {
   id: 'helldivers-2-super-fleet-concept',
   number: 'KONSEPT #01',
-  domain: 'ideas.azoff.uz',
+  domain: 'ideas.azoff.uz/helldivers2',
   title: 'HELLDIVERS 2: Destroyer Supporter, Flotlar, Super Helperlar va 11-Daraja',
   subtitle:
-    'Super Destroyer Command Center roli, 90% tezlashgan Eagle Rearm, Sabzirang (Orange) shaxsiy qo‘shin stratagemlari, Exosuit & Armor customizatsiyasi, Turel reload va 11-qiyinlik darajasi uchun to‘liq g‘oya hujjati.',
+    'Super Destroyer Command Center roli, 90% tezlashgan Eagle Rearm, Sabzirang (Orange) shaxsiy qo‘shin stratagemlari, yangi Support Weaponlar, 2-kishilik Goliath Exosuit, Armor customizatsiyasi, Turel reload va 11-qiyinlik darajasi.',
   author: 'Azizbek (AZOFF)',
   publishedAt: '2026-12-05',
-  readTime: '7 daqiqa',
-  tags: ['Helldivers 2', 'Game Design', 'Super Destroyer', 'Flotlar', 'Level 11'],
+  readTime: '9 daqiqa',
+  tags: ['Helldivers 2', 'Game Design', 'Super Destroyer', 'Flotlar', 'Support Weapons', 'Level 11'],
 };
 
 export const DESTROYER_SUPPORTER_BUFFS = [
@@ -146,6 +180,7 @@ export const HELPER_PROFILES: HelperTrainingProfile[] = [
 ];
 
 export const STRATAGEMS: StratagemItem[] = [
+  // Sabzirang (Orange) — Super Helpers
   {
     id: 'helper-squad-pod',
     name: 'SH-01 Super Helper Hellpod',
@@ -211,23 +246,74 @@ export const STRATAGEMS: StratagemItem[] = [
       'Agar Destroyer Supporter jamoada bo‘lsa, bu zarba ham -60% tezroq qayta tiklanadi.',
     ],
   },
+
+  // Support Weapons (Ko'k)
   {
-    id: 'anti-jammer-antenna',
-    name: 'SD-09 Anti-Jammer Signal Antenna',
-    category: 'cyan',
-    categoryLabel: 'Supporter · Flot Aloqasi',
-    icon: 'anti-jammer-antenna',
-    code: ['U', 'L', 'U', 'R', 'D'],
-    cooldown: '95s',
-    uses: 'Cheksiz',
-    exclusiveTo: 'Faqat Destroyer Supporter',
+    id: 'sw-plasma-rail',
+    name: 'PL-90 Siege Plasma Railgun',
+    category: 'support',
+    categoryLabel: 'Support Weapon · Anti-Tank',
+    icon: 'sw-plasma-rail',
+    code: ['D', 'R', 'D', 'U', 'L', 'R'],
+    cooldown: '360s',
+    uses: '1 ta (Qayta chaqirish mumkin)',
     summary:
-      'Automaton Stratagem Jammer yoki Ion Storm hududiga yuqoridan tashlanadigan mustahkamlangan signal minorasi. Jammed ta’sirini keskin kamaytiradi.',
+      'Qizdirilgan plazma va elektromagnit relsni birlashtirgan og‘ir miltiq. To‘liq zaryadda Factory Strider va Bile Titan zirhini teshib o‘tadi.',
     mechanics: [
-      'Tushgan joyidan 65m radiusda stratagem chaqirishni tiklaydi (yoki cooldown jarimasini olib tashlaydi).',
-      'Dushmanlar antennani nishonga oladi — yerdagi jamoa uni himoya qilishi kerak.',
+      'Xavfsiz rejimda o‘rta zirhni yorib o‘tadi; Overcharge rejimida esa 2 soniyada maksimal zarar beradi.',
+      'Ortiqcha qizib ketmasligi uchun ryukzakdagi suyuq sovutgich bilan ishlaydi.',
     ],
   },
+  {
+    id: 'sw-arc-cannon',
+    name: 'ARC-X4 Zanjirli Tesla To‘pi',
+    category: 'support',
+    categoryLabel: 'Support Weapon · Elektr',
+    icon: 'sw-arc-cannon',
+    code: ['D', 'R', 'D', 'U', 'L', 'L'],
+    cooldown: '320s',
+    uses: 'Cheksiz o‘q',
+    summary:
+      'Oddiy Arc Thrower’ning og‘ir flot versiyasi: bir zarbada 7 tagacha dushmanga sakraydigan yuqori voltli zanjir chiqaradi va robotlarni 2 soniyaga falaj qiladi.',
+    mechanics: [
+      'Do‘stona nishonlardan (Helldiver va Super Helperlardan) sakramaslik uchun IFF chipi bilan jihozlangan.',
+      'Turellarni qisqa muddatga zaryadlab, tezligini oshirishga ham ishlatish mumkin.',
+    ],
+  },
+  {
+    id: 'sw-cryo-thrower',
+    name: 'CR-12 Kriyo-Muzlatuvchi (Cryo-Thrower)',
+    category: 'support',
+    categoryLabel: 'Support Weapon · Nazorat',
+    icon: 'sw-cryo-thrower',
+    code: ['D', 'L', 'U', 'D', 'R'],
+    cooldown: '300s',
+    uses: '4 ta ballon',
+    summary:
+      'Suyuq azot purkab dushmanlarni joyida muzlatadi va zirhini mo‘rt qiladi — muzlagan dushman barcha qurollardan +50% ko‘p zarar oladi.',
+    mechanics: [
+      'Charger va Hulkning old zirhini mo‘rtlashtirib, oddiy miltiq bilan ham yo‘q qilishga yo‘l ochadi.',
+      'Qizib ketgan lazer qurollari va Exosuitlarni sovutishda ham foydali.',
+    ],
+  },
+  {
+    id: 'sw-smart-missile',
+    name: 'SM-6 "Swarm" Mikro-Raketa',
+    category: 'support',
+    categoryLabel: 'Support Weapon · Aqlli',
+    icon: 'sw-smart-missile',
+    code: ['D', 'D', 'U', 'L', 'R'],
+    cooldown: '340s',
+    uses: 'Ryukzak + 24 ta raketa',
+    summary:
+      'Bir vaqtning o‘zida 6 ta nishonni (masalan, Shrieker, Gunship yoki Rocket Devastatorlarni) belgilab, bitta bosishda 6 ta aqlli mikro-raketa uchiradi.',
+    mechanics: [
+      'Havodagi dushmanlarga qarshi ideal yechim.',
+      'SEAF yoki Super Helper bilan Team Reload rejimida to‘xtovsiz salvolar beradi.',
+    ],
+  },
+
+  // Orbitals & Eagles (Qizil)
   {
     id: 'orbital-fleet-broadside',
     name: 'Orbital Flot Broadside (4-Kema Salvos)',
@@ -242,6 +328,21 @@ export const STRATAGEMS: StratagemItem[] = [
     mechanics: [
       'Destroyer Supporter boshqarsa, zarba tarqalishi torayadi va aniqligi 2 barobar oshadi.',
       '11-darajadagi gigant qal’alar va Bosslarni yo‘q qilish uchun mo‘ljallangan.',
+    ],
+  },
+  {
+    id: 'orbital-gravity-well',
+    name: 'Orbital Gravitatsion Quduq',
+    category: 'red',
+    categoryLabel: 'Orbital · Nazorat + Zarba',
+    icon: 'orbital-gravity-well',
+    code: ['R', 'L', 'D', 'U', 'R'],
+    cooldown: '130s (Supporter bilan 52s)',
+    uses: 'Cheksiz',
+    summary:
+      'Tushgan nuqtada 6 soniya davomida kuchli tortishish maydoni hosil qilib, atrofdagi barcha dushmanlarni markazga yig‘adi va oxirida siqib portlatadi.',
+    mechanics: [
+      '500kg bomba yoki Eagle napalm bilan kombinatsiya qilish uchun eng zo‘r vosita.',
     ],
   },
   {
@@ -287,9 +388,7 @@ export const STRATAGEMS: StratagemItem[] = [
     uses: 'Cheksiz',
     summary:
       'Ikkita qo‘shni Super Destroyerdan bir soniya farq bilan eng yirik ikkita nishonga avtomatik railgun o‘qi uriladi.',
-    mechanics: [
-      'Bir vaqtning o‘zida 2 ta Bile Titan yoki 2 ta Hulkni yo‘q qilishga qodir.',
-    ],
+    mechanics: ['Bir vaqtning o‘zida 2 ta Bile Titan yoki 2 ta Hulkni yo‘q qilishga qodir.'],
   },
   {
     id: 'eagle-napalm-carpet',
@@ -302,10 +401,72 @@ export const STRATAGEMS: StratagemItem[] = [
     uses: '3 ta reys',
     summary:
       'Eagle-1 uzun yo‘lak bo‘ylab yuqori haroratli termobaric bombalar tashlaydi va dushman to‘lqinini olov devori bilan to‘xtatadi.',
+    mechanics: ['Destroyer Supporter bilan Eagle Rearm 90% tezlashgani bois deyarli uzluksiz havo yordami beriladi.'],
+  },
+
+  // Supporter, Fleet & Exosuits (Cyan)
+  {
+    id: 'anti-jammer-antenna',
+    name: 'SD-09 Anti-Jammer Signal Antenna',
+    category: 'cyan',
+    categoryLabel: 'Supporter · Flot Aloqasi',
+    icon: 'anti-jammer-antenna',
+    code: ['U', 'L', 'U', 'R', 'D'],
+    cooldown: '95s',
+    uses: 'Cheksiz',
+    exclusiveTo: 'Faqat Destroyer Supporter',
+    summary:
+      'Automaton Stratagem Jammer yoki Ion Storm hududiga yuqoridan tashlanadigan mustahkamlangan signal minorasi. Jammed ta’sirini keskin kamaytiradi.',
     mechanics: [
-      'Destroyer Supporter bilan Eagle Rearm 90% tezlashgani bois deyarli uzluksiz havo yordami beriladi.',
+      'Tushgan joyidan 65m radiusda stratagem chaqirishni tiklaydi.',
+      'Dushmanlar antennani nishonga oladi — yerdagi jamoa uni himoya qilishi kerak.',
     ],
   },
+  {
+    id: 'exo-vanguard-mech',
+    name: 'EXO-52 "Vanguard" Flot Exosuiti',
+    category: 'cyan',
+    categoryLabel: 'Exosuit · 1-Kishilik',
+    icon: 'exo-vanguard',
+    code: ['L', 'D', 'R', 'U', 'L', 'D', 'D'],
+    cooldown: '420s',
+    uses: '2 marta',
+    summary:
+      'Og‘ir plazma to‘pi va yelkada o‘rnatilgan stratagem otish moslamasiga ega yangi avlod Exosuit.',
+    mechanics: ['Kabina ichidan chiqmasdan yelkadan stratagem otish + Jump-Jet booster.'],
+  },
+  {
+    id: 'exo-pyroclast-mech',
+    name: 'EXO-60 "Pyroclast" Qamal Exosuiti',
+    category: 'cyan',
+    categoryLabel: 'Exosuit · 1-Kishilik',
+    icon: 'exo-pyroclast',
+    code: ['L', 'D', 'R', 'U', 'L', 'U', 'R'],
+    cooldown: '420s',
+    uses: '2 marta',
+    summary:
+      'Ikki qo‘lida Termobaric Flamethrower va Napalm Mortar bilan jihozlangan olovga to‘liq chidamli Exosuit.',
+    mechanics: ['Terminid uyalari va kichik-o‘rta qo‘shinlarni kulga aylantiradi.'],
+  },
+  {
+    id: 'exo-goliath-2p',
+    name: 'EXO-75 "Goliath" (2-Kishilik Og‘ir Mech)',
+    category: 'cyan',
+    categoryLabel: 'Exosuit · 2-Kishilik Kattaroq',
+    icon: 'exo-goliath-2p',
+    code: ['L', 'D', 'R', 'U', 'R', 'D', 'D'],
+    cooldown: '480s',
+    uses: '1–2 marta',
+    exclusiveTo: '2 ta o‘yinchi boshqaradi',
+    summary:
+      'Oddiy Exosuitlardan 40% kattaroq, ikki o‘rinli og‘ir qal’a-mech. 1-o‘yinchi harakat va bosh to‘plarni, 2-o‘yinchi esa 360° yuqori minora va raketa podini boshqaradi.',
+    mechanics: [
+      'Orqa platformada o‘q-dori qutisi va favqulodda ta’mirlash tizimi mavjud.',
+      '11-darajadagi Apex Bosslarga qarshi jamoaviy tank vazifasini bajaradi.',
+    ],
+  },
+
+  // Foydali Mudofaa & Turel (Green)
   {
     id: 'turret-ammo-backpack',
     name: 'TA-01 Turret Ammo Backpack',
@@ -320,23 +481,52 @@ export const STRATAGEMS: StratagemItem[] = [
       'Alohida stratagem sloti egallamaydi! Har qanday Sentry/Turel tanlagan o‘yinchida avtomatik paydo bo‘ladigan maxsus o‘q-dori ryukzagi.',
     mechanics: [
       'Bo‘shab qolgan Autocannon, Rocket, Gatling yoki Mortar turellarini 3 soniyada to‘liq reload qiladi.',
-      'Bir ryukzakda 4 ta to‘liq qayta zaryadlash (reload) zaxirasi bor va turelni qisman ta’mirlaydi.',
+      'Bir ryukzakda 4 ta reload zaxirasi bor va turelni qisman ta’mirlaydi.',
     ],
   },
   {
-    id: 'exo-vanguard-mech',
-    name: 'EXO-52 "Vanguard" Flot Exosuiti',
-    category: 'cyan',
-    categoryLabel: 'Exosuit · Yangi Avlod',
-    icon: 'exo-vanguard',
-    code: ['L', 'D', 'R', 'U', 'L', 'D', 'D'],
-    cooldown: '420s',
-    uses: '2 marta',
+    id: 'tac-repair-drone',
+    name: 'RD-04 Ta’mirlash & Tibbiy Dron Bazasi',
+    category: 'green',
+    categoryLabel: 'Foydali · Dron Yordami',
+    icon: 'tac-repair-drone',
+    code: ['D', 'U', 'L', 'R', 'D'],
+    cooldown: '150s',
+    uses: 'Cheksiz',
     summary:
-      'Og‘ir plazma to‘pi va yelkada o‘rnatilgan stratagem otish moslamasiga ega yangi avlod Exosuit.',
+      'Yerga tushgach 3 ta avtonom dron uchiradi: ular 30 metr radiusdagi Helldiverlarning jonini, Super Helperlarni va Exosuit/Turellarni avtomatik ta’mirlaydi.',
     mechanics: [
-      'Kabina ichidan chiqmasdan turib yelkadan stratagem mayog‘ini otish mumkin.',
-      'Qisqa masofaga sakrash uchun Jump-Jet booster bilan jihozlangan.',
+      'Stim tugagan paytda jamoani saqlab qolish va Exosuit umrini uzaytirish uchun ideal.',
+    ],
+  },
+  {
+    id: 'tac-shield-dome',
+    name: 'SD-15 Qal’a Qalqon Gumbazi',
+    category: 'green',
+    categoryLabel: 'Foydali · Himoya',
+    icon: 'tac-shield-dome',
+    code: ['D', 'D', 'L', 'R', 'L', 'R'],
+    cooldown: '110s',
+    uses: 'Cheksiz',
+    summary:
+      'Oddiy Shield Generator’dan 2x mustahkamroq gumbaz: ichkaridan tashqariga o‘q o‘tadi, tashqaridan esa hatto Factory Strider lazeri va meteorlarni ham to‘sadi.',
+    mechanics: [
+      'Evakuatsiya va geologik burg‘ulash missiyalarida jamoa uchun xavfsiz qal’a yaratadi.',
+    ],
+  },
+  {
+    id: 'tac-bunker-pod',
+    name: 'SD-12 Mobil Bunker Drop-Pod',
+    category: 'green',
+    categoryLabel: 'Foydali · Taktik Qal’a',
+    icon: 'tac-bunker-pod',
+    code: ['D', 'R', 'U', 'D', 'L'],
+    cooldown: '160s',
+    uses: '3 marta',
+    summary:
+      'Yerga zirhli 4-tomonlama o‘t ochish teshiklariga ega po‘lat bunker tushiradi. Ichida 1 ta Resupply qutisi va statsionar HMG bilan birga keladi.',
+    mechanics: [
+      'Ochiq tekislikda panoh yo‘q paytda darhol mustahkam mudofaa nuqtasi yaratadi.',
     ],
   },
 ];
@@ -345,6 +535,7 @@ export const EXOSUIT_UPGRADES: ExosuitUpgrade[] = [
   {
     id: 'patriot',
     name: 'EXO-45 Patriot',
+    crewSize: '1 Kishi',
     role: 'Piyodalar va O‘rta Texnika Yo‘q Qiluvchi',
     baseWeaponry: 'Og‘ir Minigun + 14 ta Raketa Pod',
     extraModuleTitle: 'Qo‘shimcha Modul: Boshqariladigan Mikro-Raketalar + Tutun Flares',
@@ -371,6 +562,7 @@ export const EXOSUIT_UPGRADES: ExosuitUpgrade[] = [
   {
     id: 'emancipator',
     name: 'EXO-49 Emancipator',
+    crewSize: '1 Kishi',
     role: 'Og‘ir Zirh va Qal’a Buzuvchi',
     baseWeaponry: 'Qo‘sh Autocannon (Twin AC)',
     extraModuleTitle: 'Qo‘shimcha Modul: APHE / Flak O‘q Rejimi + Reaktiv Zirh',
@@ -396,8 +588,9 @@ export const EXOSUIT_UPGRADES: ExosuitUpgrade[] = [
   },
   {
     id: 'vanguard',
-    name: 'EXO-52 Vanguard (Yangi)',
-    role: '11-Daraja Flot Hujum Mexi',
+    name: 'EXO-52 Vanguard',
+    crewSize: '1 Kishi',
+    role: 'Tezkor Flot Hujum Mexi',
     baseWeaponry: 'Plazma Cannon + Yelka Lazer',
     extraModuleTitle: 'Qo‘shimcha Modul: Jump-Jet Thruster + Energiya Qalqoni',
     extraModuleDesc:
@@ -417,6 +610,70 @@ export const EXOSUIT_UPGRADES: ExosuitUpgrade[] = [
         slot: '3-Slot (Aloqa)',
         title: 'Built-in Beacon Uplink',
         effect: 'Jammer zonasiga chidamlilik +50%.',
+      },
+    ],
+  },
+  {
+    id: 'pyroclast',
+    name: 'EXO-60 Pyroclast (Yangi)',
+    crewSize: '1 Kishi',
+    role: 'Olovli Qamal va Uya Yo‘q Qiluvchi',
+    baseWeaponry: 'Twin Heavy Flamer + Napalm Mortar',
+    extraModuleTitle: 'Qo‘shimcha Modul: Termik Zirh + Olovli Halqa (Ring Purge)',
+    extraModuleDesc:
+      'Atrofni o‘rab olgan dushmanlarni itarib yuboradigan 360° olovli portlash chiqaradi; kabina olov va kislotadan 95% himoyalangan.',
+    upgrades: [
+      {
+        slot: '1-Slot (Yoqilg‘i)',
+        title: 'Pressurized Napalm Tanks',
+        effect: 'Olov purkash masofasi +45% va yonish davomiyligi 2 barobar ortadi.',
+      },
+      {
+        slot: '2-Slot (Mortar)',
+        title: 'Incendiary Cluster Shell',
+        effect: 'Yelka mortari uyalar va bot zavodlarini uzoqdan yopish uchun keng olov sochadi.',
+      },
+      {
+        slot: '3-Slot (Sovutish)',
+        title: 'Cryo-Vent Emergency',
+        effect: 'Zirh qiziganda atrofdagi kislota va gaz bulutini bir zumda tozalaydi.',
+      },
+    ],
+  },
+  {
+    id: 'goliath',
+    name: 'EXO-75 Goliath (2-Kishilik)',
+    crewSize: '2 Kishi (Kattaroq Shassi)',
+    role: 'Ikki O‘rinli Og‘ir Qal’a & Boss Ovchisi',
+    baseWeaponry: 'Twin Heavy Rail-Plasma + 360° Yuqori Autocannon Minora',
+    extraModuleTitle: 'Qo‘shimcha Modul: 2-Kishilik Sinxron Boshqaruv + Orqa Ta’minot Platformasi',
+    extraModuleDesc:
+      'Oddiy Exosuitlardan 40% kattaroq va 2.5x mustahkamroq. Haydovchi oldingi og‘ir qurollarni, ikkinchi o‘yinchi esa yuqori aylanuvchi minorani va stratagemlarni boshqaradi.',
+    crewRoles: [
+      {
+        seat: '1-O‘rin: Haydovchi (Pilot)',
+        controls: 'Harakat, Kinetic Ram, oldingi Energiya Qalqoni va Twin Heavy Rail-Plasma to‘plari.',
+      },
+      {
+        seat: '2-O‘rin: Gunner (Qo‘mondon)',
+        controls: '360° aylanuvchi Autocannon/Minigun minorasi, 16x Mikro-Raketa podi, Stratagem Launcher va Overdrive tugmasi.',
+      },
+    ],
+    upgrades: [
+      {
+        slot: '1-Slot (Sinxron)',
+        title: 'Dual-Pilot Link',
+        effect: 'Ikkala o‘yinchi bir nishonga o‘t ochganda zarar +30% oshadi va qurol sovishi tezlashadi.',
+      },
+      {
+        slot: '2-Slot (Zirh)',
+        title: 'Titan-Class Composite Hull',
+        effect: 'Bile Titan kislotasi va Tank o‘qiga chidamlilik +40%, oyoqlar uzilishdan himoyalangan.',
+      },
+      {
+        slot: '3-Slot (Logistika)',
+        title: 'Squad Resupply Rack',
+        effect: 'Goliath orqasida yerdagi jamoadoshlar va Super Helperlar uchun 2 ta o‘rnatilgan Ammo qutisi bo‘ladi.',
       },
     ],
   },
@@ -465,7 +722,7 @@ export const DIFFICULTY_11 = {
   name: 'GALACTIC PURGE',
   uzbekSubtitle: '11-Daraja: Super Flot va Qahramonlar Sinovi',
   description:
-    '10-daraja (Super Helldive) endi chegara emas. 11-darajada dushmanlar nafaqat son jihatdan ko‘payadi, balki ularning o‘zi ham "Super Jammer"lar, orbital mudofaa tizimlari va gigant Bosslar bilan chiqadi. Bu darajada Destroyer Supporter va Flotilla sinxronizatsiyasi g‘alabaning kalitiga aylanadi.',
+    '10-daraja (Super Helldive) endi chegara emas. 11-darajada dushmanlar nafaqat son jihatdan ko‘payadi, balki ularning o‘zi ham "Super Jammer"lar, orbital mudofaa tizimlari va gigant Bosslar bilan chiqadi. Bu darajada Destroyer Supporter, 2-kishilik Goliath Exosuit va Flotilla sinxronizatsiyasi g‘alabaning kalitiga aylanadi.',
   changes: [
     {
       title: 'Dual-Jammer & Ion Interference',
@@ -475,7 +732,7 @@ export const DIFFICULTY_11 = {
     {
       title: 'Apex Boss Uchrashuvlari',
       detail:
-        'Missiya davomida Hive Lord (Terminid), Siege Automaton Walker yoki Illuminate Leviathan kabi mini-bosslar paydo bo‘ladi — ularni yengish uchun Flot Broadside kerak.',
+        'Missiya davomida Hive Lord (Terminid), Siege Automaton Walker yoki Illuminate Leviathan kabi mini-bosslar paydo bo‘ladi — ularni yengish uchun Flot Broadside va EXO-75 Goliath kerak.',
     },
     {
       title: 'Aqlli Dushman Taktikasi',

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   Shield,
   Radio,
@@ -10,8 +10,11 @@ import {
   AlertTriangle,
   Users,
   Rocket,
+  ArrowLeft,
+  Sparkles,
 } from 'lucide-react';
 import {
+  IDEAS_POSTS,
   POST_META,
   DESTROYER_SUPPORTER_BUFFS,
   FLEET_MECHANICS,
@@ -28,6 +31,7 @@ const CATEGORY_COLOR: Record<StratagemCategory, string> = {
   orange: '#F97316',
   red: '#EF4444',
   cyan: '#38BDF8',
+  support: '#0EA5E9',
   green: '#22C55E',
 };
 
@@ -38,12 +42,186 @@ const ARROW_SYMBOL: Record<string, string> = {
   R: '→',
 };
 
+function normalizePath(pathname: string): string {
+  const clean = pathname.replace(/\/+$/, '') || '/';
+  return clean.toLowerCase();
+}
+
 export function App() {
+  const [route, setRoute] = useState<string>(() => normalizePath(window.location.pathname));
+
+  useEffect(() => {
+    const onPopState = () => setRoute(normalizePath(window.location.pathname));
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
+
+  const navigate = (path: string) => {
+    const next = normalizePath(path);
+    if (next !== route) {
+      window.history.pushState({}, '', next);
+      setRoute(next);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  if (route === '/helldivers2') {
+    return <HelldiversPost onBack={() => navigate('/')} />;
+  }
+
+  return <HomeIdeasPage onOpenPost={(path) => navigate(path)} />;
+}
+
+function HomeIdeasPage({ onOpenPost }: { onOpenPost: (path: string) => void }) {
+  return (
+    <div>
+      <header className="topbar">
+        <div className="container topbar-inner">
+          <a
+            href="/"
+            className="brand"
+            onClick={(e) => {
+              e.preventDefault();
+              onOpenPost('/');
+            }}
+          >
+            <span className="brand-mark">AI</span>
+            <span className="brand-text">AZOFF IDEAS</span>
+            <span className="brand-domain">ideas.azoff.uz</span>
+          </a>
+          <span className="tag-chip" style={{ color: 'var(--accent-superearth)' }}>
+            {IDEAS_POSTS.length} ta nashr etilgan g‘oya
+          </span>
+        </div>
+      </header>
+
+      <main className="container" style={{ paddingTop: 56, paddingBottom: 72 }}>
+        <section style={{ marginBottom: 44 }}>
+          <span className="section-kicker">SHAXSIY KONSEPT VA G‘OYALAR ARXIVI</span>
+          <h1 style={{ fontSize: 'clamp(30px, 4.5vw, 48px)', marginBottom: 14 }}>
+            AZOFF Ideas — O‘yinlar, Mexanikalar va Yangi Konseptlar
+          </h1>
+          <p style={{ color: 'var(--text-secondary)', fontSize: 17, maxWidth: '68ch' }}>
+            Bu yerda o‘yinlar, dasturiy mahsulotlar va tizimlar uchun o‘ylab topilgan batafsil g‘oyalar,
+            chizmalar va interaktiv konsept hujjatlari jamlanadi.
+          </p>
+        </section>
+
+        <section className="grid-2">
+          {IDEAS_POSTS.map((post) => (
+            <article
+              key={post.slug}
+              className="panel"
+              style={{
+                borderTop: '3px solid var(--accent-superearth)',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+                gap: 18,
+              }}
+            >
+              <div>
+                <div className="meta-strip" style={{ marginBottom: 12 }}>
+                  <span className="badge-post">{post.number}</span>
+                  <span>{post.category}</span>
+                  <span>{post.date}</span>
+                </div>
+                <h2 style={{ fontSize: 24, marginBottom: 10 }}>{post.title}</h2>
+                <p style={{ color: 'var(--text-secondary)', fontSize: 14, marginBottom: 16 }}>
+                  {post.summary}
+                </p>
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 12 }}>
+                  {post.highlights.map((hl) => (
+                    <span
+                      key={hl}
+                      className="tag-chip"
+                      style={{ color: 'var(--accent-cyan)', borderColor: 'rgba(56, 189, 248, 0.35)' }}
+                    >
+                      {hl}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div
+                style={{
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  alignItems: 'center',
+                  justifyContent: 'space-between',
+                  gap: 12,
+                  paddingTop: 14,
+                  borderTop: '1px solid var(--border-subtle)',
+                }}
+              >
+                <span style={{ fontFamily: 'var(--font-mono)', fontSize: 12, color: 'var(--text-muted)' }}>
+                  ideas.azoff.uz{post.path}
+                </span>
+                <a
+                  href={post.path}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onOpenPost(post.path);
+                  }}
+                  style={{
+                    background: 'var(--accent-superearth)',
+                    color: '#0b0e11',
+                    fontFamily: 'var(--font-display)',
+                    fontWeight: 700,
+                    fontSize: 14,
+                    padding: '9px 18px',
+                    borderRadius: 4,
+                    textDecoration: 'none',
+                  }}
+                >
+                  Konseptni Ochish
+                </a>
+              </div>
+            </article>
+          ))}
+
+          <div
+            className="panel"
+            style={{
+              borderStyle: 'dashed',
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'center',
+              alignItems: 'flex-start',
+              gap: 10,
+              opacity: 0.78,
+            }}
+          >
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, color: 'var(--text-muted)' }}>
+              <Sparkles size={16} />
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: 12 }}>KEYINGI SLOT · BO‘SH</span>
+            </div>
+            <h3 style={{ fontSize: 20, color: 'var(--text-secondary)' }}>Yangi g‘oya posti uchun joy</h3>
+            <p style={{ fontSize: 14, color: 'var(--text-muted)' }}>
+              Keyingi loyiha yoki o‘yin konseptlari shu yerga alohida sahifa (masalan,{' '}
+              <code>ideas.azoff.uz/keyingi-goya</code>) sifatida qo‘shiladi.
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <footer className="container footer">
+        <span>
+          <Shield size={14} style={{ verticalAlign: 'middle', marginRight: 6 }} />
+          AZOFF IDEAS — <strong style={{ color: 'var(--text-primary)' }}>ideas.azoff.uz</strong>
+        </span>
+        <span>Azizbek (AZOFF) · 2026</span>
+      </footer>
+    </div>
+  );
+}
+
+function HelldiversPost({ onBack }: { onBack: () => void }) {
   const [supporterActive, setSupporterActive] = useState(true);
   const [selectedFilter, setSelectedFilter] = useState<'all' | StratagemCategory>('all');
   const [selectedStratagemId, setSelectedStratagemId] = useState<string>(STRATAGEMS[0].id);
   const [selectedHelperId, setSelectedHelperId] = useState<string>(HELPER_PROFILES[0].id);
-  const [selectedExoId, setSelectedExoId] = useState<string>(EXOSUIT_UPGRADES[0].id);
+  const [selectedExoId, setSelectedExoId] = useState<string>(EXOSUIT_UPGRADES[4].id);
 
   const filteredStratagems = useMemo(() => {
     if (selectedFilter === 'all') return STRATAGEMS;
@@ -59,16 +237,44 @@ export function App() {
   const activeExo =
     EXOSUIT_UPGRADES.find((e) => e.id === selectedExoId) ?? EXOSUIT_UPGRADES[0];
 
+  const counts = useMemo(
+    () => ({
+      orange: STRATAGEMS.filter((s) => s.category === 'orange').length,
+      support: STRATAGEMS.filter((s) => s.category === 'support').length,
+      red: STRATAGEMS.filter((s) => s.category === 'red').length,
+      cyan: STRATAGEMS.filter((s) => s.category === 'cyan').length,
+      green: STRATAGEMS.filter((s) => s.category === 'green').length,
+    }),
+    []
+  );
+
   return (
     <div>
       {/* Sticky Archive Header */}
       <header className="topbar">
         <div className="container topbar-inner">
-          <a href="#top" className="brand">
-            <span className="brand-mark">AI</span>
-            <span className="brand-text">AZOFF IDEAS</span>
-            <span className="brand-domain">{POST_META.domain}</span>
-          </a>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+            <a
+              href="/"
+              className="brand"
+              onClick={(e) => {
+                e.preventDefault();
+                onBack();
+              }}
+            >
+              <span className="brand-mark">AI</span>
+              <span className="brand-text">AZOFF IDEAS</span>
+            </a>
+            <button
+              type="button"
+              onClick={onBack}
+              className="filter-btn"
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 6, padding: '5px 10px', fontSize: 12 }}
+            >
+              <ArrowLeft size={13} />
+              Bosh sahifa
+            </button>
+          </div>
           <nav className="nav-links" aria-label="Bo‘limlar">
             <a href="#supporter" className="nav-link">
               Destroyer Supporter
@@ -101,6 +307,7 @@ export function App() {
           <div className="container">
             <div className="meta-strip">
               <span className="badge-post">{POST_META.number}</span>
+              <span>{POST_META.domain}</span>
               <span>Muallif: {POST_META.author}</span>
               <span>Sana: {POST_META.publishedAt}</span>
               <span>O‘qish: {POST_META.readTime}</span>
@@ -366,16 +573,16 @@ export function App() {
           </div>
         </section>
 
-        {/* 4. Yangi Stratagemlar, Orbitallar & SVG Ikonlar */}
+        {/* 4. Yangi Stratagemlar, Support Weaponlar, Orbitallar & SVG Ikonlar */}
         <section id="stratagems" className="section">
           <div className="container">
             <div className="section-header">
               <div>
-                <span className="section-kicker">04 · YANGI STRATAGEMLAR, ORBITALLAR VA CHIZILGAN IKONLAR</span>
-                <h2 className="section-title">Stratagem &amp; Orbital Katalogi ({STRATAGEMS.length} ta)</h2>
+                <span className="section-kicker">04 · YANGI STRATAGEMLAR, SUPPORT WEAPONLAR VA SVG IKONLAR</span>
+                <h2 className="section-title">Stratagem &amp; Qurol Katalogi ({STRATAGEMS.length} ta)</h2>
                 <p className="section-desc">
-                  Har bir yangi Sabzirang (Super Helper), Orbital, Eagle, Supporter va Turel stratagemi uchun maxsus
-                  vektor ikonlar va chaqirish kodlari. Istalgan ikon ustiga bosing.
+                  Sabzirang Super Helperlar, yangi Support Weaponlar, Orbital &amp; Eagle zarbalari, 2-kishilik Exosuit
+                  va foydali taktik himoya stratagemlari. Istalgan ikon ustiga bosing.
                 </p>
               </div>
             </div>
@@ -394,7 +601,15 @@ export function App() {
                 onClick={() => setSelectedFilter('orange')}
                 style={{ borderLeft: '3px solid var(--accent-orange)' }}
               >
-                Sabzirang · Super Helper (4)
+                Sabzirang · Super Helper ({counts.orange})
+              </button>
+              <button
+                type="button"
+                className={`filter-btn ${selectedFilter === 'support' ? 'active' : ''}`}
+                onClick={() => setSelectedFilter('support')}
+                style={{ borderLeft: '3px solid #0EA5E9' }}
+              >
+                Support Weaponlar ({counts.support})
               </button>
               <button
                 type="button"
@@ -402,7 +617,7 @@ export function App() {
                 onClick={() => setSelectedFilter('red')}
                 style={{ borderLeft: '3px solid var(--accent-red)' }}
               >
-                Orbital &amp; Eagle (5)
+                Orbital &amp; Eagle ({counts.red})
               </button>
               <button
                 type="button"
@@ -410,7 +625,7 @@ export function App() {
                 onClick={() => setSelectedFilter('cyan')}
                 style={{ borderLeft: '3px solid var(--accent-cyan)' }}
               >
-                Supporter &amp; Exosuit (2)
+                Supporter &amp; Exosuit ({counts.cyan})
               </button>
               <button
                 type="button"
@@ -418,7 +633,7 @@ export function App() {
                 onClick={() => setSelectedFilter('green')}
                 style={{ borderLeft: '3px solid var(--accent-green)' }}
               >
-                Turel Reload (1)
+                Foydali &amp; Turel ({counts.green})
               </button>
             </div>
 
@@ -567,15 +782,15 @@ export function App() {
             <div className="section-header">
               <div>
                 <span className="section-kicker" style={{ color: 'var(--accent-cyan)' }}>
-                  06 · EXOSUIT UPGRADE TIZIMI
+                  06 · EXOSUIT UPGRADE TIZIMI (5 TA EXOSUIT, 1 TASI 2-KISHILIK)
                 </span>
-                <h2 className="section-title">Exosuitlarni Kuchaytirish va Qo‘shimcha Modullar</h2>
+                <h2 className="section-title">Exosuitlarni Modifikatsiya Qilish &amp; 2-Kishilik Goliath</h2>
                 <p className="section-desc">
-                  Har bir Exosuitga maxsus qo‘shimcha modul va 3 ta upgrade sloti beriladi — masalan, kabinadan chiqmasdan
-                  stratagem otish, avtomatik o‘q-dori ishlab chiqarish yoki Jump-Jet.
+                  Endi 5 xil Exosuit mavjud (jumladan 2 ta yangi Exosuit va kattaroq 2-kishilik EXO-75 Goliath). Har
+                  birini modifikatsiya qilish va qo‘shimcha modul o‘rnatish mumkin.
                 </p>
               </div>
-              <div className="mode-toggle" role="tablist" aria-label="Exosuit tanlash">
+              <div className="mode-toggle" style={{ flexWrap: 'wrap' }} role="tablist" aria-label="Exosuit tanlash">
                 {EXOSUIT_UPGRADES.map((exo) => (
                   <button
                     key={exo.id}
@@ -592,16 +807,42 @@ export function App() {
             <div className="panel" style={{ borderTop: '3px solid var(--accent-cyan)' }}>
               <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 12, marginBottom: 16 }}>
                 <div>
-                  <h3 style={{ fontSize: 24 }}>{activeExo.name}</h3>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 4 }}>
+                    <h3 style={{ fontSize: 24 }}>{activeExo.name}</h3>
+                    <span className="tag-chip" style={{ color: 'var(--accent-superearth)' }}>
+                      {activeExo.crewSize}
+                    </span>
+                  </div>
                   <div style={{ fontSize: 14, color: 'var(--text-secondary)' }}>
                     {activeExo.role} · Asosiy qurol: {activeExo.baseWeaponry}
                   </div>
                 </div>
                 <span className="tag-chip" style={{ color: 'var(--accent-cyan)', alignSelf: 'center' }}>
                   <Wrench size={13} style={{ verticalAlign: 'middle', marginRight: 6 }} />
-                  3 ta Upgrade Sloti
+                  3 ta Modifikatsiya Sloti
                 </span>
               </div>
+
+              {activeExo.crewRoles && (
+                <div className="grid-2" style={{ marginBottom: 16 }}>
+                  {activeExo.crewRoles.map((seat) => (
+                    <div
+                      key={seat.seat}
+                      style={{
+                        padding: 14,
+                        background: 'rgba(250, 204, 21, 0.08)',
+                        border: '1px solid rgba(250, 204, 21, 0.35)',
+                        borderRadius: 5,
+                      }}
+                    >
+                      <div style={{ fontWeight: 700, color: 'var(--accent-superearth)', marginBottom: 4 }}>
+                        {seat.seat}
+                      </div>
+                      <p style={{ fontSize: 13, color: 'var(--text-primary)' }}>{seat.controls}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
 
               <div
                 style={{
@@ -745,7 +986,7 @@ export function App() {
       <footer className="container footer">
         <span>
           <Shield size={14} style={{ verticalAlign: 'middle', marginRight: 6 }} />
-          AZOFF IDEAS — <strong style={{ color: 'var(--text-primary)' }}>ideas.azoff.uz</strong>
+          AZOFF IDEAS — <strong style={{ color: 'var(--text-primary)' }}>ideas.azoff.uz/helldivers2</strong>
         </span>
         <span>
           <Radio size={14} style={{ verticalAlign: 'middle', marginRight: 6 }} />
