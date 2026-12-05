@@ -384,6 +384,42 @@ a:focus-visible {
   .stratagem-layout {
     grid-template-columns: 1fr;
   }
+  .inspector-panel {
+    display: none;
+  }
+}
+
+.mobile-only-detail {
+  display: none;
+}
+
+@media (max-width: 920px) {
+  .mobile-only-detail {
+    display: block;
+    margin-top: 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-subtle);
+  }
+}
+
+@media (max-width: 680px) {
+  .filter-bar {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+  .filter-btn {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .stratagem-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
 }
 
 .stratagem-grid {

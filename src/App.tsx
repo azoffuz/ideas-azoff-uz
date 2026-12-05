@@ -753,11 +753,10 @@ function HelldiversPost({ onBack }: { onBack: () => void }) {
               </div>
 
               <div
+                className="filter-bar"
                 style={{
-                  display: 'flex',
-                  flexWrap: 'wrap',
                   alignItems: 'center',
-                  gap: 8,
+                  marginBottom: 0,
                   paddingTop: 10,
                   borderTop: '1px solid var(--border-subtle)',
                 }}
@@ -807,22 +806,23 @@ function HelldiversPost({ onBack }: { onBack: () => void }) {
               <div className="stratagem-grid">
                 {filteredStratagems.map((item) => {
                   const color = CATEGORY_COLOR[item.category];
+                  const isSelected = activeStratagem.id === item.id;
                   return (
                     <button
                       key={item.id}
                       type="button"
-                      className={`stratagem-card ${activeStratagem.id === item.id ? 'selected' : ''}`}
+                      className={`stratagem-card ${isSelected ? 'selected' : ''}`}
                       style={{ '--strat-color': color } as React.CSSProperties}
                       onClick={() => setSelectedStratagemId(item.id)}
                     >
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                        <div className="stratagem-icon-box">
-                          <StratagemSvgIcon id={item.icon} color={color} size={40} />
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 12, width: '100%' }}>
+                        <div className="stratagem-icon-box" style={{ flexShrink: 0 }}>
+                          <StratagemSvgIcon id={item.icon} color={color} size={38} />
                         </div>
-                      </div>
-                      <div>
-                        <div className="stratagem-cat">{item.categoryLabel}</div>
-                        <div className="stratagem-name">{item.name}</div>
+                        <div style={{ minWidth: 0, flex: 1 }}>
+                          <div className="stratagem-cat">{item.categoryLabel}</div>
+                          <div className="stratagem-name">{item.name}</div>
+                        </div>
                       </div>
                       <div className="code-arrows">
                         {item.code.map((dir, i) => (
@@ -831,6 +831,26 @@ function HelldiversPost({ onBack }: { onBack: () => void }) {
                           </span>
                         ))}
                       </div>
+
+                      {isSelected && (
+                        <div className="mobile-only-detail">
+                          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 8 }}>
+                            <span className="tag-chip" style={{ fontSize: 11 }}>CD: {item.cooldown}</span>
+                            <span className="tag-chip" style={{ fontSize: 11 }}>{item.uses}</span>
+                            {item.exclusiveTo && (
+                              <span className="tag-chip" style={{ fontSize: 11, color: 'var(--accent-superearth)' }}>
+                                {item.exclusiveTo}
+                              </span>
+                            )}
+                          </div>
+                          <p style={{ fontSize: 13, color: 'var(--text-primary)', marginBottom: 8 }}>{item.summary}</p>
+                          <ul className="list-clean" style={{ fontSize: 12 }}>
+                            {item.mechanics.map((m) => (
+                              <li key={m}>{m}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
                     </button>
                   );
                 })}
